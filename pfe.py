@@ -267,11 +267,6 @@ elements_list = [
     ("LI", "Nous exprimons enfin notre gratitude à toutes les personnes qui ont contribué à ce travail, que ce soit par leurs retours sur les fonctionnalités du système, le partage de leurs connaissances du domaine médical ou l'apport de leur soutien technique durant les différentes phases du projet."),
     ("PB", ""),
 
-    ("TOC", ""),
-    ("PB", ""),
-    ("LOF", ""),
-    ("PB", ""),
-
     # ══════════════════════════════════════════════════════════
     # CHAPITRE 1 — INTRODUCTION
     # ══════════════════════════════════════════════════════════
@@ -524,7 +519,7 @@ def make_lof():
 
 # ── Build Story ────────────────────────────────────────────────
 final_story = []
-final_story.append(PageBreak())
+final_story.append(PageBreak())  # Ensure TOC starts on page 2 after cover
 
 for typ, txt, *page_info in make_toc():
     if typ == "TOC_H":
@@ -537,7 +532,7 @@ for typ, txt, *page_info in make_toc():
     else:
         page_num = page_info[0] if page_info else ""
         final_story.append(Paragraph(f"   • {txt} <font color=\"#718096\">................. {page_num}</font>", styles['TOCSection']))
-final_story.append(PageBreak())
+final_story.append(Spacer(1, 0.5*cm))
 
 for typ, txt, *page_info in make_lof():
     if typ == "TOC_H":
