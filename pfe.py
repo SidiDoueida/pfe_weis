@@ -521,19 +521,65 @@ def calculate_toc_pages():
                 page_num += 1
                 current_lines = 0
 
+# Manual TOC structure adapted from provided script
+TOC_ENTRIES = [
+    ("DÉDICACE",                                          "1",  0),
+    ("REMERCIEMENTS",                                     "2",  0),
+    ("TABLE DES MATIÈRES",                                "3",  0),
+    ("LISTE DES FIGURES",                                 "4",  0),
+    ("INTRODUCTION GÉNÉRALE",                             "5",  0),
+    ("CHAPITRE I — INTRODUCTION GÉNÉRALE",                "5",  1),
+    ("1. Introduction",                                   "5",  2),
+    ("1.1 Contexte Général et Justification de la Recherche", "5", 2),
+    ("1.2 Problématique de la Recherche",                "6",  2),
+    ("1.3 Objectifs de la Recherche",                    "7",  2),
+    ("CHAPITRE II — ANALYSE ET MODÉLISATION DU SYSTÈME",  "8",  1),
+    ("2. Conception et Modélisation",                    "8",  2),
+    ("2.1 Introduction à la Modélisation",                "8",  2),
+    ("2.2 Modélisation Fonctionnelle : Diagramme de Cas d'Utilisation", "8", 2),
+    ("2.3 Modélisation Structurelle : Diagramme de Classes", "9", 2),
+    ("2.4 Conclusion du Chapitre",                       "10", 2),
+    ("CHAPITRE III — ENVIRONNEMENT TECHNOLOGIQUE",        "11", 1),
+    ("3. Choix Technologiques et Architecture",           "11",  2),
+    ("3.1 Introduction",                                 "11", 2),
+    ("3.2 Framework Applicatif (Next.js / React)",        "11", 2),
+    ("3.3 Langage de Programmation (TypeScript)",         "12", 2),
+    ("3.4 Couche d'Accès aux Données (Prisma ORM)",      "12", 2),
+    ("3.5 Système de Gestion de Base de Données (PostgreSQL)", "13", 2),
+    ("3.6 Conteneurisation et Déploiement (Docker)",     "13", 2),
+    ("3.7 Bibliothèques Auxiliaires",                    "14", 2),
+    ("CHAPITRE IV — IMPLÉMENTATION ET VALIDATION DU SYSTÈME", "15", 1),
+    ("4. Implémentation et Validation du Système",        "15", 2),
+    ("4.1 Introduction à la Phase de Réalisation",         "15", 2),
+    ("4.2 Architecture Globale de la Solution",           "15", 2),
+    ("4.3 Internationalisation et Localisation (i18n)",    "16", 2),
+    ("4.4 Présentation des Interfaces Fonctionnelles",    "16", 2),
+    ("4.4.1 Panneau d'Administration et Gestion des Sites", "16", 2),
+    ("4.4.2 Module de Gestion des Demandes d'Analyses",  "17", 2),
+    ("4.4.3 Module de Traitement et Validation des Résultats", "17", 2),
+    ("4.4.4 Module de Business Intelligence et Statistiques", "18", 2),
+    ("4.4.5 Panneau d'Administration et Gestion des Utilisateurs", "18", 2),
+    ("4.4.6 Portail Patient Dédié",                      "19", 2),
+    ("4.4.6.1 Tableau de Bord Patient",                  "19", 2),
+    ("4.4.6.2 Module de Consultation des Résultats Biologiques", "19", 2),
+    ("4.4.6.3 Historique Médical Chronologique",         "20", 2),
+    ("4.5 Tests et Validation du Système",                "20", 2),
+    ("4.5.1 Stratégie de Tests Adoptée",                  "20", 2),
+    ("4.5.2 Résultats des Tests",                        "21", 2),
+    ("4.6 Conclusion du Chapitre",                       "21", 2),
+    ("CONCLUSION GÉNÉRALE",                               "22", 0),
+    ("BIBLIOGRAPHIE",                                    "23", 0),
+]
+
 def make_toc():
-    calculate_toc_pages()
     t = [("TOC_H", "Table des Matières")]
-    for item in elements_list:
-        if item[0] == "H2":
-            page = heading_pages.get(item[1], "")
-            t.append(("TOC_CH", item[1], page))
-        elif item[0] == "H1":
-            page = heading_pages.get(item[1], "")
-            t.append(("TOC_S1", item[1], page))
-        elif item[0] == "H3":
-            page = heading_pages.get(item[1], "")
-            t.append(("TOC_S2", item[1], page))
+    for label, page_str, level in TOC_ENTRIES:
+        if level == 0:
+            t.append(("TOC_CH", label, page_str))
+        elif level == 1:
+            t.append(("TOC_S1", label, page_str))
+        elif level == 2:
+            t.append(("TOC_S2", label, page_str))
     return t
 
 
@@ -549,17 +595,83 @@ def make_lof():
 final_story = []
 final_story.append(PageBreak())  # Ensure TOC starts on page 2 after cover
 
+# Custom TOC flowable with dotted leaders (from provided script)
+from reportlab.platypus import Flowable
+
+INDENT = {0: 0, 1: 0, 2: 0.8*cm}
+PAGE_COL_W = 1.2 * cm
+
+class DottedToCRow(Flowable):
+    """A single ToC row rendered with canvas dotted leaders."""
+    def __init__(self, label, page_str, level, row_width):
+        super().__init__()
+        self.label    = label
+        self.page_str = page_str
+        self.level    = level
+        self.width    = row_width
+        self.indent   = INDENT[level]
+        # row height
+        self.height   = 18 if level == 2 else (22 if level == 0 else 20)
+
+    def draw(self):
+        c = self.canv
+        w = self.width
+        indent = float(self.indent)
+        lv = self.level
+        y_base = 4  # baseline from bottom of flowable
+
+        # Font settings per level
+        if lv == 2:
+            font_name = 'TimesNewRoman'
+            font_size = 10
+            txt_color = BODY_TEXT
+        else:
+            font_name = 'TimesNewRoman-Bold'
+            font_size = 11
+            txt_color = BODY_TEXT
+
+        c.setFont(font_name, font_size)
+        c.setFillColor(txt_color)
+
+        # Draw label (uppercase for level 0)
+        label_text = self.label.upper() if lv == 0 else self.label
+        c.drawString(indent, y_base, label_text)
+        label_w = c.stringWidth(label_text, font_name, font_size)
+
+        # Draw page number (right-aligned)
+        page_w = c.stringWidth(self.page_str, font_name, font_size)
+        page_x = w - page_w
+        c.drawString(page_x, y_base, self.page_str)
+
+        # Draw dotted leader between label end and page number
+        dot = '.'
+        dot_w = c.stringWidth(dot, 'TimesNewRoman', 9)
+        c.setFont('TimesNewRoman', 9)
+        c.setFillColor(colors.HexColor('#555555'))
+        dot_y = y_base - 1  # slight offset for size 9 vs larger text
+        x = indent + label_w + 4
+        right_edge = page_x - 4
+        while x + dot_w <= right_edge:
+            c.drawString(x, dot_y, dot)
+            x += dot_w + 1.5
+
+def build_toc_flowables(avail_width):
+    """Return the list of flowables that make up the Table des Matières."""
+    flowables = []
+    for (label, page_str, level) in TOC_ENTRIES:
+        flowables.append(Spacer(1, 2 if level == 2 else 4))
+        flowables.append(DottedToCRow(label, page_str, level, avail_width))
+    return flowables
+
 for typ, txt, *page_info in make_toc():
     if typ == "TOC_H":
         final_story.append(Paragraph(txt, styles['TOCHeading']))
         final_story.append(HRFlowable(width="100%", thickness=1.5, color=ROYAL, spaceAfter=10))
         final_story.append(Spacer(1, 0.3*cm))
-    elif typ == "TOC_CH":
-        page_num = page_info[0] if page_info else ""
-        final_story.append(Paragraph(f"• {txt} <font color=\"#718096\">................. {page_num}</font>", styles['TOCChapter']))
-    else:
-        page_num = page_info[0] if page_info else ""
-        final_story.append(Paragraph(f"   • {txt} <font color=\"#718096\">................. {page_num}</font>", styles['TOCSection']))
+
+avail = A4[0] - 2.5*cm - 2.5*cm
+for row in build_toc_flowables(avail):
+    final_story.append(row)
 final_story.append(PageBreak())
 
 for typ, txt, *page_info in make_lof():
