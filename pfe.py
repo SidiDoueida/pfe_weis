@@ -532,7 +532,7 @@ for typ, txt, *page_info in make_toc():
     else:
         page_num = page_info[0] if page_info else ""
         final_story.append(Paragraph(f"   • {txt} <font color=\"#718096\">................. {page_num}</font>", styles['TOCSection']))
-final_story.append(Spacer(1, 0.5*cm))
+final_story.append(PageBreak())
 
 for typ, txt, *page_info in make_lof():
     if typ == "TOC_H":
