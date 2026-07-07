@@ -1,0 +1,18 @@
+# Virtual environments
+.venv/
+venv/
+.venv_pfe_weis/
+
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Environment files
+.env
+.env.*
+
+# Local/generated files
+*.log
+MOHAMED_WEIS_PFE_RAPPORT_LATEST.pdf
