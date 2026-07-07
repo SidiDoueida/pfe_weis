@@ -17,72 +17,72 @@ def draw_cover(canvas, doc):
     canvas.saveState()
     
     canvas.setFont("Helvetica-Bold", 10)
-    canvas.drawString(2 * cm, A4[1] - 2 * cm, "République Islamique de Mauritanie")
+    canvas.drawString(2 * cm, A4[1] - 1.8 * cm, "République Islamique de Mauritanie")
     canvas.setFont("Helvetica-Oblique", 9)
-    canvas.drawString(2 * cm, A4[1] - 2.5 * cm, "Honneur – Fraternité – Justice")
+    canvas.drawString(2 * cm, A4[1] - 2.3 * cm, "Honneur – Fraternité – Justice")
     canvas.setFont("Helvetica-Bold", 10)
-    canvas.drawString(2 * cm, A4[1] - 3.2 * cm, "Ministère de l'Enseignement Supérieur")
-    canvas.drawString(2 * cm, A4[1] - 3.7 * cm, "et de la Recherche Scientifique")
+    canvas.drawString(2 * cm, A4[1] - 2.9 * cm, "Ministère de l'Enseignement Supérieur")
+    canvas.drawString(2 * cm, A4[1] - 3.4 * cm, "et de la Recherche Scientifique")
     
     def render_arabic(text):
         return get_display(arabic_reshaper.reshape(text))
     
     canvas.setFont("Arabic", 10)
-    canvas.drawRightString(A4[0] - 2 * cm, A4[1] - 2 * cm, render_arabic("الجمهورية الإسلامية الموريتانية"))
-    canvas.drawRightString(A4[0] - 2 * cm, A4[1] - 2.5 * cm, render_arabic("شرف إخاء عدل"))
-    canvas.drawRightString(A4[0] - 2 * cm, A4[1] - 3.2 * cm, render_arabic("وزارة التعليم العالي والبحث العلمي"))
+    canvas.drawRightString(A4[0] - 2 * cm, A4[1] - 1.8 * cm, render_arabic("الجمهورية الإسلامية الموريتانية"))
+    canvas.drawRightString(A4[0] - 2 * cm, A4[1] - 2.3 * cm, render_arabic("شرف إخاء عدل"))
+    canvas.drawRightString(A4[0] - 2 * cm, A4[1] - 2.9 * cm, render_arabic("وزارة التعليم العالي والبحث العلمي"))
     
-    canvas.line(2 * cm, A4[1] - 4 * cm, A4[0] - 2 * cm, A4[1] - 4 * cm)
+    canvas.line(2 * cm, A4[1] - 3.8 * cm, A4[0] - 2 * cm, A4[1] - 3.8 * cm)
     
-    if os.path.exists("images/liu_logo.png"):
-        canvas.drawImage("images/liu_logo.png", A4[0]/2 - 2.5*cm, A4[1] - 9.5*cm, width=5*cm, height=5*cm, preserveAspectRatio=True)
+    if os.path.exists("images/LIU-logo.jpg"):
+        canvas.drawImage("images/LIU-logo.jpg", A4[0]/2 - 2.5*cm, A4[1] - 9*cm, width=5*cm, height=5*cm, preserveAspectRatio=True)
     
     canvas.setFont("Arabic", 14)
-    canvas.drawCentredString(A4[0]/2, A4[1] - 10.5 * cm, render_arabic("الجامعة اللبنانية الدولية"))
+    canvas.drawCentredString(A4[0]/2, A4[1] - 10.2 * cm, render_arabic("الجامعة اللبنانية الدولية"))
     canvas.setFont("Helvetica-Bold", 14)
-    canvas.drawCentredString(A4[0]/2, A4[1] - 11.3 * cm, "Université Libanaise Internationale")
+    canvas.drawCentredString(A4[0]/2, A4[1] - 10.9 * cm, "Université Libanaise Internationale")
     
     canvas.setFont("Arabic", 12)
-    canvas.drawCentredString(A4[0]/2, A4[1] - 12.3 * cm, render_arabic("كلية العلوم والفنون"))
+    canvas.drawCentredString(A4[0]/2, A4[1] - 11.8 * cm, render_arabic("كلية العلوم والفنون"))
     canvas.setFont("Helvetica", 12)
-    canvas.drawCentredString(A4[0]/2, A4[1] - 12.9 * cm, "Faculté des Sciences et des Arts")
+    canvas.drawCentredString(A4[0]/2, A4[1] - 12.3 * cm, "Faculté des Sciences et des Arts")
     
-    canvas.line(2 * cm, A4[1] - 14 * cm, A4[0] - 2 * cm, A4[1] - 14 * cm)
+    canvas.line(2 * cm, A4[1] - 13.2 * cm, A4[0] - 2 * cm, A4[1] - 13.2 * cm)
     
     canvas.setFont("Helvetica", 12)
-    canvas.drawCentredString(A4[0]/2, A4[1] - 15 * cm, "Mémoire de Fin d'Études")
-    canvas.drawCentredString(A4[0]/2, A4[1] - 16 * cm, "En vue de l'obtention du Diplôme de Licence en Informatique")
+    canvas.drawCentredString(A4[0]/2, A4[1] - 14.1 * cm, "Mémoire de Fin d'Études")
+    canvas.drawCentredString(A4[0]/2, A4[1] - 14.7 * cm, "En vue de l'obtention du Diplôme de Licence en Informatique")
     
-    canvas.line(2 * cm, A4[1] - 17 * cm, A4[0] - 2 * cm, A4[1] - 17 * cm)
+    canvas.line(2 * cm, A4[1] - 15.5 * cm, A4[0] - 2 * cm, A4[1] - 15.5 * cm)
     
-    canvas.setFont("Helvetica-Bold", 20)
-    canvas.drawCentredString(A4[0]/2, A4[1] - 19 * cm, "Conception et développement")
-    canvas.drawCentredString(A4[0]/2, A4[1] - 20 * cm, "d’une application pour la gestion")
-    canvas.drawCentredString(A4[0]/2, A4[1] - 21 * cm, "des laboratoires")
+    canvas.setFont("Helvetica-Bold", 22)
+    canvas.drawCentredString(A4[0]/2, A4[1] - 17.2 * cm, "Conception et développement")
+    canvas.drawCentredString(A4[0]/2, A4[1] - 18.2 * cm, "d'une application pour la gestion")
+    canvas.drawCentredString(A4[0]/2, A4[1] - 19.2 * cm, "des laboratoires")
     
-    canvas.line(2 * cm, A4[1] - 22.5 * cm, A4[0] - 2 * cm, A4[1] - 22.5 * cm)
+    canvas.line(2 * cm, A4[1] - 20.3 * cm, A4[0] - 2 * cm, A4[1] - 20.3 * cm)
     
     canvas.setFont("Helvetica", 11)
-    canvas.drawString(3 * cm, A4[1] - 24.5 * cm, "Réalisé par :")
+    canvas.drawString(3 * cm, A4[1] - 21.5 * cm, "Réalisé par :")
     canvas.setFont("Helvetica-Bold", 12)
-    canvas.drawString(3 * cm, A4[1] - 25.5 * cm, "Mohamed Sidi Ely Weiss")
+    canvas.drawString(3 * cm, A4[1] - 22.2 * cm, "Mohamed Sidi Ely Weiss")
     canvas.setFont("Helvetica", 11)
-    canvas.drawString(3 * cm, A4[1] - 26.5 * cm, "N° Étudiant : 12230086")
+    canvas.drawString(3 * cm, A4[1] - 22.9 * cm, "N° Étudiant : 12230086")
     
     canvas.setStrokeColorRGB(0.5, 0.5, 0.5)
-    canvas.line(A4[0]/2, A4[1] - 24 * cm, A4[0]/2, A4[1] - 27 * cm)
+    canvas.line(A4[0]/2, A4[1] - 21 * cm, A4[0]/2, A4[1] - 23.5 * cm)
     
     canvas.setFont("Helvetica", 11)
-    canvas.drawString(A4[0]/2 + 2 * cm, A4[1] - 24.5 * cm, "Encadré par :")
+    canvas.drawString(A4[0]/2 + 2 * cm, A4[1] - 21.5 * cm, "Encadré par :")
     canvas.setFont("Helvetica-Bold", 12)
-    canvas.drawString(A4[0]/2 + 2 * cm, A4[1] - 25.5 * cm, "Dr. Ahmed Mohameden")
+    canvas.drawString(A4[0]/2 + 2 * cm, A4[1] - 22.2 * cm, "Dr. Ahmed Mohameden")
     canvas.setFont("Helvetica", 11)
-    canvas.drawString(A4[0]/2 + 2 * cm, A4[1] - 26.5 * cm, "Lebanese International University")
+    canvas.drawString(A4[0]/2 + 2 * cm, A4[1] - 22.9 * cm, "Lebanese International University")
     
     canvas.setFont("Helvetica-Bold", 12)
-    canvas.drawCentredString(A4[0]/2, 3.5 * cm, "Année Universitaire 2025/2026")
+    canvas.drawCentredString(A4[0]/2, 2.8 * cm, "Année Universitaire 2025/2026")
     canvas.setFont("Helvetica", 11)
-    canvas.drawCentredString(A4[0]/2, 2.5 * cm, "Nouakchott – Mauritanie")
+    canvas.drawCentredString(A4[0]/2, 2.2 * cm, "Nouakchott – Mauritanie")
     
     canvas.restoreState()
 
