@@ -6,7 +6,9 @@ from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_RIGHT, TA_LEFT, TA_JUSTIFY
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
+# pyrefly: ignore [missing-import]
 import arabic_reshaper
+# pyrefly: ignore [missing-import]
 from bidi.algorithm import get_display
 import os
 import reportlab
@@ -27,10 +29,6 @@ BODY_TEXT = colors.HexColor("#2D3748")
 def draw_cover(canvas, doc):
     canvas.saveState()
 
-    # ── Top accent bar ─────────────────────────────────────────
-    canvas.setFillColor(NAVY)
-    canvas.rect(0, A4[1] - 0.8*cm, A4[0], 0.8*cm, fill=1, stroke=0)
-
     # ── Left Republic block ────────────────────────────────────
     canvas.setFillColor(DARK_TEXT)
     canvas.setFont("Helvetica-Bold", 10)
@@ -50,7 +48,7 @@ def draw_cover(canvas, doc):
     canvas.setFont("Arabic", 10)
     canvas.setFillColor(DARK_TEXT)
     canvas.drawRightString(A4[0] - 2*cm, A4[1] - 1.8*cm, render_arabic("الجمهورية الإسلامية الموريتانية"))
-    canvas.drawRightString(A4[0] - 2*cm, A4[1] - 2.3*cm, render_arabic("شرف إخاء عدل"))
+    canvas.drawRightString(A4[0] - 2*cm, A4[1] - 2.3*cm, render_arabic("شرف - إخاء - عدل"))
     canvas.drawRightString(A4[0] - 2*cm, A4[1] - 2.9*cm, render_arabic("وزارة التعليم العالي والبحث العلمي"))
 
     # ── Decorative divider ─────────────────────────────────────
@@ -128,12 +126,12 @@ def draw_cover(canvas, doc):
     canvas.setFillColor(MUTED)
     canvas.drawString(A4[0]/2 + 1.5*cm, A4[1] - 23.1*cm, "Lebanese International University")
 
-    # ── Bottom accent bar ──────────────────────────────────────
-    canvas.setFillColor(NAVY)
-    canvas.rect(0, 0, A4[0], 1.5*cm, fill=1, stroke=0)
+    # ── Footer ────────────────────────────────────────────────
     canvas.setFont("Helvetica-Bold", 11)
-    canvas.setFillColor(colors.white)
-    canvas.drawCentredString(A4[0]/2, 0.8*cm, "Année Universitaire 2025/2026  |  Nouakchott – Mauritanie")
+    canvas.setFillColor(DARK_TEXT)
+    canvas.drawCentredString(A4[0]/2, 1.5*cm, "Année Universitaire 2025/2026")
+    canvas.setFont("Helvetica", 11)
+    canvas.drawCentredString(A4[0]/2, 1.0*cm, "Nouakchott – Mauritanie")
 
     canvas.restoreState()
 
@@ -145,26 +143,10 @@ def later_pages(canvas, doc):
     lm = doc.leftMargin
     rm = doc.rightMargin
 
-    # ── Header bar ─────────────────────────────────────────────
-    canvas.setFillColor(NAVY)
-    canvas.rect(0, H - 0.7*cm, W, 0.7*cm, fill=1, stroke=0)
-    canvas.setFont("Helvetica-Oblique", 8)
-    canvas.setFillColor(colors.white)
-    canvas.drawString(lm, H - 0.5*cm, "SmartLab — Système de Gestion de Laboratoire Médical")
-    canvas.drawRightString(W - rm, H - 0.5*cm, "Mémoire de Licence en Informatique")
-
-    # ── Footer bar ─────────────────────────────────────────────
-    canvas.setFillColor(LIGHT)
-    canvas.rect(0, 0, W, 1.2*cm, fill=1, stroke=0)
-    canvas.setStrokeColor(ROYAL)
-    canvas.setLineWidth(0.8)
-    canvas.line(lm, 1.2*cm, W - rm, 1.2*cm)
-    canvas.setFont("Helvetica", 8)
-    canvas.setFillColor(MUTED)
-    canvas.drawString(lm, 0.45*cm, "Mohamed Sidi Ely Weiss  |  LIU – Faculté des Sciences et des Arts")
-    canvas.setFont("Helvetica-Bold", 9)
-    canvas.setFillColor(NAVY)
-    canvas.drawRightString(W - rm, 0.45*cm, f"— {doc.page} —")
+    # ── Footer: Page number only ───────────────────────────────
+    canvas.setFont("Helvetica", 9)
+    canvas.setFillColor(BODY_TEXT)
+    canvas.drawCentredString(W/2, 0.8*cm, str(doc.page))
 
     canvas.restoreState()
 
@@ -396,50 +378,50 @@ elements_list = [
     ("P",  "L'accès à l'application est contrôlé par un mécanisme de routage dynamique sécurisé au niveau du middleware, garantissant la protection des ressources conformément aux droits d'accès définis pour chaque rôle utilisateur lors de la phase de conception."),
     ("H4", "4.4.1 Module d'Authentification"),
     ("P",  "L'interface de connexion constitue le point d'entrée unique et sécurisé du système SmartLab. Elle implémente des mécanismes de défense contre les attaques par force brute (verrouillage temporaire du compte après un nombre configurable de tentatives infructueuses), valide l'état d'activation du compte avant d'initier la session, et redirige l'utilisateur vers le tableau de bord correspondant à son profil fonctionnel."),
-    ("IMG", "images/fig4.1.png", "Figure 4.1 : Interface d'authentification — Vue en langue Arabe (Mode RTL)"),
-    ("IMG", "images/fig4.2.png", "Figure 4.2 : Interface d'authentification — Vue en langue Française (Mode LTR)"),
-    ("IMG", "images/fig4.3.png", "Figure 4.3 : Interface d'authentification — Vue en langue Anglaise (Mode LTR)"),
+    ("IMG", "images/implementations_images/1.png", "Figure 4.1 : Interface d'authentification — Vue en langue Arabe (Mode RTL)"),
+    ("IMG", "images/implementations_images/2.png", "Figure 4.2 : Interface d'authentification — Vue en langue Française (Mode LTR)"),
+    ("IMG", "images/implementations_images/3.png", "Figure 4.3 : Interface d'authentification — Vue en langue Anglaise (Mode LTR)"),
     ("H4", "4.4.2 Tableau de Bord Opérationnel Central"),
     ("P",  "Une fois la session authentifiée, l'utilisateur est redirigé vers un tableau de bord analytique qui centralise les indicateurs opérationnels du laboratoire en temps réel. Ce module de pilotage se compose de trois zones fonctionnelles distinctes :"),
     ("LI", "<b>Indicateurs clés de performance (KPIs)</b> : Quatre cartes de synthèse affichent dynamiquement les métriques fondamentales du système : le nombre total d'utilisateurs actifs, l'effectif de spécialistes qualifiés disponibles, le catalogue des analyses configurées, et le volume total des demandes enregistrées."),
     ("LI", "<b>Suivi de l'avancement opérationnel</b> : Un bloc dédié récapitule la répartition des dossiers par statut (en attente, en cours de traitement, terminés), accompagné d'un panneau d'actions rapides facilitant la navigation administrative vers les modules de gestion."),
     ("LI", "<b>Journal d'activité récente</b> : Un tableau dynamique présente les dernières demandes enregistrées avec leur référence unique (REQ-YYYY-XXXXXX), l'identité du patient, le type d'examen prescrit et un badge de statut normalisé (PENDING, IN_PROGRESS, COMPLETED, VALIDATED)."),
-    ("IMG", "images/fig4.4.png", "Figure 4.4 : Tableau de bord opérationnel — Vue en langue Anglaise"),
-    ("IMG", "images/fig4.5.png", "Figure 4.5 : Tableau de bord opérationnel — Vue en langue Française"),
-    ("IMG", "images/fig4.6.png", "Figure 4.6 : Tableau de bord opérationnel — Vue en langue Arabe (Inversion spatiale RTL)"),
+    ("IMG", "images/implementations_images/4.png", "Figure 4.4 : Tableau de bord opérationnel — Vue en langue Anglaise"),
+    ("IMG", "images/implementations_images/5.png", "Figure 4.5 : Tableau de bord opérationnel — Vue en langue Française"),
+    ("IMG", "images/implementations_images/6.png", "Figure 4.6 : Tableau de bord opérationnel — Vue en langue Arabe (Inversion spatiale RTL)"),
     ("H4", "4.4.3 Gestion et Création des Demandes d'Analyses"),
     ("P",  "Ce module prend en charge le cycle de vie initial d'un acte biomédical, depuis l'admission administrative du patient jusqu'à la formalisation de la demande d'analyse dans le système. Il intègre une validation fonctionnelle des champs obligatoires et une classification automatique de la demande selon la catégorie biomédicale sélectionnée."),
-    ("IMG", "images/fig4.7.png", "Figure 4.7 : Formulaire de création d'une nouvelle demande d'analyse médicale"),
+    ("IMG", "images/implementations_images/7.png", "Figure 4.7 : Formulaire de création d'une nouvelle demande d'analyse médicale"),
     ("H4", "4.4.4 Consultation Détaillée d'un Dossier Patient"),
     ("P",  "Cette interface constitue l'espace de travail principal pour le suivi unitaire d'un dossier médical. Elle est structurée en plusieurs blocs d'information complémentaires :"),
     ("LI", "<b>Fiche de synthèse</b> : Elle présente les données essentielles de la demande (numéro de dossier, statut courant, type d'analyse, catégorie médicale et coordonnées du patient), accompagnées d'un horodatage précis de chaque changement d'état."),
     ("LI", "<b>Génération et exportation documentaire</b> : Un bouton d'action dédié permet de déclencher la génération dynamique du compte-rendu médical officiel au format PDF, prêt à être remis au patient et archivé dans le système documentaire du laboratoire."),
-    ("IMG", "images/fig4.8.png", "Figure 4.8 : Vue liste du suivi et de l'historique des demandes d'analyses médicales"),
-    ("IMG", "images/fig4.9.png", "Figure 4.9 : Interface de consultation détaillée d'un dossier et d'exportation du compte-rendu"),
+    ("IMG", "images/implementations_images/8.png", "Figure 4.8 : Vue liste du suivi et de l'historique des demandes d'analyses médicales"),
+    ("IMG", "images/implementations_images/9.png", "Figure 4.9 : Interface de consultation détaillée d'un dossier et d'exportation du compte-rendu"),
     ("H4", "4.4.5 Module de Business Intelligence et d'Analyse de Performance"),
     ("P",  "Ce module offre une interface de pilotage stratégique hautement graphique, indispensable au contrôle qualité et à l'évaluation de la performance opérationnelle du laboratoire. Il se compose des éléments suivants :"),
     ("LI", "<b>Métriques de performance avancées</b> : Indicateurs tels que le taux de completion des demandes, le Délai Moyen de Traitement (TAT — Turnaround Time), le taux d'utilisation du personnel qualifié, le taux d'anomalies biologiques détectées et le score de satisfaction des usagers."),
     ("LI", "<b>Classement des performances individuelles</b> : Tableau de bord nominatif listant les spécialistes selon leur efficacité opérationnelle mesurée en temps réel (temps de traitement moyen, taux de qualité des validations, volume de dossiers traités)."),
     ("LI", "<b>Analyse des tendances diagnostiques</b> : Représentation graphique des examens les plus fréquemment prescrits (Glycémie à jeun, Numération Formule Sanguine, Bilan lipidique, etc.), facilitant la gestion prévisionnelle des stocks de réactifs et des consommables analytiques."),
-    ("IMG", "images/fig4.10.png", "Figure 4.10 : Module de Business Intelligence — Statistiques de performance et popularité des examens"),
+    ("IMG", "images/implementations_images/10.png", "Figure 4.10 : Module de Business Intelligence — Statistiques de performance et popularité des examens"),
     ("H4", "4.4.6 Panneau d'Administration et Gestion des Utilisateurs"),
     ("P",  "Accessible exclusivement aux comptes dotés du rôle ADMIN, ce module assure la gouvernance des habilitations et le cycle de vie des comptes utilisateurs du système. Il présente un tableau exhaustif du personnel du laboratoire, affichant pour chaque collaborateur : l'identité complète, l'adresse de messagerie professionnelle, le badge de rôle applicatif (ADMIN, SPECIALIST, TECHNICIAN, RECEPTIONIST), l'état d'activité du compte (Actif / Inactif) et la date d'enrôlement dans le système."),
-    ("IMG", "images/fig4.11.png", "Figure 4.11 : Panneau d'administration et de gestion des comptes utilisateurs"),
-    ("IMG", "images/fig4.12.png", "Figure 4.12 : Formulaire de création et d'attribution des droits d'accès d'un nouveau compte"),
+    ("IMG", "images/implementations_images/11.png", "Figure 4.11 : Panneau d'administration et de gestion des comptes utilisateurs"),
+    ("IMG", "images/implementations_images/12.png", "Figure 4.12 : Formulaire de création et d'attribution des droits d'accès d'un nouveau compte"),
     ("H4", "4.4.7 Portail Patient Dédié"),
     ("P",  "Dans une perspective d'autonomisation des patients et d'allègement des flux administratifs, SmartLab intègre un espace personnel sécurisé intitulé <i>« Mon Portail Santé »</i>. Ce portail est structuré en sous-onglets asynchrones, commutables sans rechargement de page, et identifiés par un badge d'en-tête persistant rappelant l'identifiant unique du patient connecté (PATIENT ID)."),
     ("H4", "A. Tableau de Bord Patient"),
     ("P",  "L'écran d'accueil personnalisé du portail présente un résumé de la situation médicale du patient : nombre d'analyses en cours, résultats récemment disponibles et prochains rendez-vous, organisés en zones visuelles distinctes pour une consultation rapide et intuitive."),
-    ("IMG", "images/fig4.13.png", "Figure 4.13 : Page d'accueil personnalisée du Portail Patient (Mon Portail Santé)"),
+    ("IMG", "images/implementations_images/13.png", "Figure 4.13 : Page d'accueil personnalisée du Portail Patient (Mon Portail Santé)"),
     ("H4", "B. Module de Consultation des Résultats Biologiques"),
     ("P",  "Accessible via le deuxième onglet, cette interface permet au patient de consulter l'ensemble de ses résultats d'analyses validés et d'y exercer les actions d'exportation suivantes :"),
     ("NLI", "<b>Exportation PDF</b> : Déclenche la génération dynamique du compte-rendu officiel du laboratoire, formaté et prêt pour l'impression ou l'archivage numérique."),
     ("NLI", "<b>Exportation FHIR</b> : Permet d'extraire la structure du résultat au format JSON standardisé FHIR (Fast Healthcare Interoperability Resources), favorisant l'interopérabilité avec d'autres systèmes d'information de santé."),
     ("NLI", "<b>Partage sécurisé</b> : Ouvre un module d'envoi par courriel ou de génération d'un lien d'accès temporaire et sécurisé, permettant de transmettre directement le compte-rendu au médecin prescripteur."),
-    ("IMG", "images/fig4.14.png", "Figure 4.14 : Module de consultation des résultats biologiques avec options d'exportation (PDF / FHIR)"),
+    ("IMG", "images/implementations_images/14.png", "Figure 4.14 : Module de consultation des résultats biologiques avec options d'exportation (PDF / FHIR)"),
     ("H4", "C. Historique Médical Chronologique"),
     ("P",  "Le troisième volet du portail propose une représentation chronologique de l'ensemble du parcours de santé du patient sous forme de frise temporelle (Timeline). Chaque événement médical — demande, prélèvement, résultat, validation — est horodaté et présenté de manière séquentielle, offrant une vue longitudinale du suivi biologique du patient."),
-    ("IMG", "images/fig4.15.png", "Figure 4.15 : Frise chronologique du parcours de santé du patient"),
+    ("IMG", "images/implementations_images/15.png", "Figure 4.15 : Frise chronologique du parcours de santé du patient"),
     ("PB", ""),
 
     # ══════════════════════════════════════════════════════════
@@ -479,15 +461,56 @@ elements_list = [
 
 
 # ── Table of Contents ──────────────────────────────────────────
+# Create a mapping of headings to estimated page numbers
+heading_pages = {}
+
+def calculate_toc_pages():
+    """Estimate page numbers for each heading based on elements_list"""
+    page_num = 2  # Start after cover page
+    lines_per_page = 35  # Approximate lines that fit on a page
+    current_lines = 0
+    
+    for item in elements_list:
+        if item[0] == "PB":
+            page_num += 1
+            current_lines = 0
+        elif item[0] == "H1":
+            if current_lines > 20:  # If we're far down the page, next heading goes to new page
+                page_num += 1
+                current_lines = 0
+            heading_pages[item[1]] = page_num
+            current_lines += 2
+        elif item[0] == "H2":
+            if current_lines > 20:
+                page_num += 1
+                current_lines = 0
+            heading_pages[item[1]] = page_num
+            current_lines += 2
+        elif item[0] == "H3":
+            if current_lines > 30:
+                page_num += 1
+                current_lines = 0
+            heading_pages[item[1]] = page_num
+            current_lines += 1
+        else:
+            current_lines += 1
+            if current_lines >= lines_per_page:
+                page_num += 1
+                current_lines = 0
+
 def make_toc():
+    calculate_toc_pages()
     t = [("TOC_H", "Table des Matières")]
     for item in elements_list:
         if item[0] == "H2":
-            t.append(("TOC_CH", item[1]))
+            page = heading_pages.get(item[1], "")
+            t.append(("TOC_CH", item[1], page))
         elif item[0] == "H1":
-            t.append(("TOC_S1", item[1]))
+            page = heading_pages.get(item[1], "")
+            t.append(("TOC_S1", item[1], page))
         elif item[0] == "H3":
-            t.append(("TOC_S2", item[1]))
+            page = heading_pages.get(item[1], "")
+            t.append(("TOC_S2", item[1], page))
     return t
 
 
@@ -503,24 +526,26 @@ def make_lof():
 final_story = []
 final_story.append(PageBreak())
 
-for typ, txt in make_toc():
+for typ, txt, *page_info in make_toc():
     if typ == "TOC_H":
         final_story.append(Paragraph(txt, styles['TOCHeading']))
         final_story.append(HRFlowable(width="100%", thickness=1.5, color=ROYAL, spaceAfter=10))
         final_story.append(Spacer(1, 0.3*cm))
     elif typ == "TOC_CH":
-        final_story.append(Paragraph(txt, styles['TOCChapter']))
+        page_num = page_info[0] if page_info else ""
+        final_story.append(Paragraph(f"• {txt} <font color=\"#718096\">................. {page_num}</font>", styles['TOCChapter']))
     else:
-        final_story.append(Paragraph(txt, styles['TOCSection']))
+        page_num = page_info[0] if page_info else ""
+        final_story.append(Paragraph(f"   • {txt} <font color=\"#718096\">................. {page_num}</font>", styles['TOCSection']))
 final_story.append(PageBreak())
 
-for typ, txt in make_lof():
+for typ, txt, *page_info in make_lof():
     if typ == "TOC_H":
         final_story.append(Paragraph(txt, styles['TOCHeading']))
         final_story.append(HRFlowable(width="100%", thickness=1.5, color=ROYAL, spaceAfter=10))
         final_story.append(Spacer(1, 0.3*cm))
     else:
-        final_story.append(Paragraph(txt, styles['TOCSection']))
+        final_story.append(Paragraph(f"• {txt}", styles['TOCSection']))
 final_story.append(PageBreak())
 
 list_items  = []
