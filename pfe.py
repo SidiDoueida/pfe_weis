@@ -14,6 +14,9 @@ import os
 import reportlab
 
 pdfmetrics.registerFont(TTFont('Arabic', '/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf'))
+pdfmetrics.registerFont(TTFont('TimesNewRoman', '/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf'))
+pdfmetrics.registerFont(TTFont('TimesNewRoman-Bold', '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'))
+pdfmetrics.registerFont(TTFont('TimesNewRoman-Italic', '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf'))
 
 # ── Color Palette ──────────────────────────────────────────────
 NAVY      = colors.HexColor("#1A365D")
@@ -31,13 +34,13 @@ def draw_cover(canvas, doc):
 
     # ── Left Republic block ────────────────────────────────────
     canvas.setFillColor(DARK_TEXT)
-    canvas.setFont("Helvetica-Bold", 10)
+    canvas.setFont("TimesNewRoman-Bold", 10)
     canvas.drawString(2*cm, A4[1] - 1.8*cm, "République Islamique de Mauritanie")
-    canvas.setFont("Helvetica-Oblique", 9)
+    canvas.setFont("TimesNewRoman-Italic", 9)
     canvas.setFillColor(MUTED)
     canvas.drawString(2*cm, A4[1] - 2.3*cm, "Honneur – Fraternité – Justice")
     canvas.setFillColor(DARK_TEXT)
-    canvas.setFont("Helvetica-Bold", 10)
+    canvas.setFont("TimesNewRoman-Bold", 10)
     canvas.drawString(2*cm, A4[1] - 2.9*cm, "Ministère de l'Enseignement Supérieur")
     canvas.drawString(2*cm, A4[1] - 3.4*cm, "et de la Recherche Scientifique")
 
@@ -65,13 +68,13 @@ def draw_cover(canvas, doc):
     canvas.setFont("Arabic", 14)
     canvas.setFillColor(NAVY)
     canvas.drawCentredString(A4[0]/2, A4[1] - 10.3*cm, render_arabic("الجامعة اللبنانية الدولية"))
-    canvas.setFont("Helvetica-Bold", 14)
+    canvas.setFont("TimesNewRoman-Bold", 14)
     canvas.drawCentredString(A4[0]/2, A4[1] - 11.0*cm, "Université Libanaise Internationale")
 
     canvas.setFont("Arabic", 12)
     canvas.setFillColor(STEEL)
     canvas.drawCentredString(A4[0]/2, A4[1] - 11.9*cm, render_arabic("كلية العلوم والفنون"))
-    canvas.setFont("Helvetica", 12)
+    canvas.setFont("TimesNewRoman", 12)
     canvas.drawCentredString(A4[0]/2, A4[1] - 12.4*cm, "Faculté des Sciences et des Arts")
 
     # ── Thin rule ──────────────────────────────────────────────
@@ -80,7 +83,7 @@ def draw_cover(canvas, doc):
     canvas.line(2*cm, A4[1] - 13.3*cm, A4[0] - 2*cm, A4[1] - 13.3*cm)
 
     # ── Degree label ──────────────────────────────────────────
-    canvas.setFont("Helvetica", 12)
+    canvas.setFont("TimesNewRoman", 12)
     canvas.setFillColor(BODY_TEXT)
     canvas.drawCentredString(A4[0]/2, A4[1] - 14.2*cm, "Mémoire de Fin d'Études")
     canvas.drawCentredString(A4[0]/2, A4[1] - 14.8*cm, "En vue de l'obtention du Diplôme de Licence en Informatique")
@@ -91,7 +94,7 @@ def draw_cover(canvas, doc):
     canvas.setLineWidth(1.0)
     canvas.roundRect(1.8*cm, A4[1] - 20.5*cm, A4[0] - 3.6*cm, 5.2*cm, 0.3*cm, fill=1, stroke=1)
 
-    canvas.setFont("Helvetica-Bold", 21)
+    canvas.setFont("TimesNewRoman-Bold", 21)
     canvas.setFillColor(NAVY)
     canvas.drawCentredString(A4[0]/2, A4[1] - 17.0*cm, "Conception et Développement")
     canvas.drawCentredString(A4[0]/2, A4[1] - 18.0*cm, "d'une Application pour la Gestion")
@@ -102,13 +105,13 @@ def draw_cover(canvas, doc):
     canvas.setLineWidth(1.0)
     canvas.line(2*cm, A4[1] - 21.0*cm, A4[0] - 2*cm, A4[1] - 21.0*cm)
 
-    canvas.setFont("Helvetica-Oblique", 10)
+    canvas.setFont("TimesNewRoman-Italic", 10)
     canvas.setFillColor(MUTED)
     canvas.drawString(3*cm, A4[1] - 21.8*cm, "Réalisé par :")
-    canvas.setFont("Helvetica-Bold", 12)
+    canvas.setFont("TimesNewRoman-Bold", 12)
     canvas.setFillColor(DARK_TEXT)
     canvas.drawString(3*cm, A4[1] - 22.5*cm, "Mohamed Sidi Ely Weiss")
-    canvas.setFont("Helvetica", 10)
+    canvas.setFont("TimesNewRoman", 10)
     canvas.setFillColor(MUTED)
     canvas.drawString(3*cm, A4[1] - 23.1*cm, "N° Étudiant : 12230086")
 
@@ -116,21 +119,21 @@ def draw_cover(canvas, doc):
     canvas.setLineWidth(0.6)
     canvas.line(A4[0]/2, A4[1] - 21.3*cm, A4[0]/2, A4[1] - 23.5*cm)
 
-    canvas.setFont("Helvetica-Oblique", 10)
+    canvas.setFont("TimesNewRoman-Italic", 10)
     canvas.setFillColor(MUTED)
     canvas.drawString(A4[0]/2 + 1.5*cm, A4[1] - 21.8*cm, "Encadré par :")
-    canvas.setFont("Helvetica-Bold", 12)
+    canvas.setFont("TimesNewRoman-Bold", 12)
     canvas.setFillColor(DARK_TEXT)
     canvas.drawString(A4[0]/2 + 1.5*cm, A4[1] - 22.5*cm, "Dr. Ahmed Mohameden")
-    canvas.setFont("Helvetica", 10)
+    canvas.setFont("TimesNewRoman", 10)
     canvas.setFillColor(MUTED)
     canvas.drawString(A4[0]/2 + 1.5*cm, A4[1] - 23.1*cm, "Lebanese International University")
 
     # ── Footer ────────────────────────────────────────────────
-    canvas.setFont("Helvetica-Bold", 11)
+    canvas.setFont("TimesNewRoman-Bold", 11)
     canvas.setFillColor(DARK_TEXT)
     canvas.drawCentredString(A4[0]/2, 1.5*cm, "Année Universitaire 2025/2026")
-    canvas.setFont("Helvetica", 11)
+    canvas.setFont("TimesNewRoman", 11)
     canvas.drawCentredString(A4[0]/2, 1.0*cm, "Nouakchott – Mauritanie")
 
     canvas.restoreState()
@@ -144,7 +147,7 @@ def later_pages(canvas, doc):
     rm = doc.rightMargin
 
     # ── Footer: Page number only ───────────────────────────────
-    canvas.setFont("Helvetica", 9)
+    canvas.setFont("TimesNewRoman", 9)
     canvas.setFillColor(BODY_TEXT)
     canvas.drawCentredString(W/2, 0.8*cm, str(doc.page))
 
@@ -157,17 +160,17 @@ styles = getSampleStyleSheet()
 styles.add(ParagraphStyle(
     name='Justify',
     alignment=TA_JUSTIFY,
-    fontName='Helvetica',
+    fontName='TimesNewRoman',
     fontSize=11,
-    leading=17,
+    leading=16.5,
     spaceAfter=6,
     textColor=BODY_TEXT,
 ))
 styles.add(ParagraphStyle(
     name='Heading1Custom',
-    fontName='Helvetica-Bold',
+    fontName='TimesNewRoman-Bold',
     fontSize=20,
-    leading=24,
+    leading=30,
     spaceAfter=14,
     spaceBefore=20,
     textColor=NAVY,
@@ -176,9 +179,9 @@ styles.add(ParagraphStyle(
 ))
 styles.add(ParagraphStyle(
     name='Heading2Custom',
-    fontName='Helvetica-Bold',
+    fontName='TimesNewRoman-Bold',
     fontSize=16,
-    leading=20,
+    leading=24,
     spaceAfter=12,
     spaceBefore=18,
     textColor=ROYAL,
@@ -186,18 +189,18 @@ styles.add(ParagraphStyle(
 ))
 styles.add(ParagraphStyle(
     name='Heading3Custom',
-    fontName='Helvetica-Bold',
+    fontName='TimesNewRoman-Bold',
     fontSize=13,
-    leading=17,
+    leading=19.5,
     spaceAfter=8,
     spaceBefore=14,
     textColor=STEEL,
 ))
 styles.add(ParagraphStyle(
     name='Heading4Custom',
-    fontName='Helvetica-Bold',
+    fontName='TimesNewRoman-Bold',
     fontSize=11,
-    leading=15,
+    leading=16.5,
     spaceAfter=6,
     spaceBefore=10,
     textColor=SKY,
@@ -205,25 +208,26 @@ styles.add(ParagraphStyle(
 styles.add(ParagraphStyle(
     name='ImageCaption',
     alignment=TA_CENTER,
-    fontName='Helvetica-Oblique',
+    fontName='TimesNewRoman-Italic',
     fontSize=9,
+    leading=13.5,
     spaceAfter=16,
     textColor=MUTED,
 ))
 styles.add(ParagraphStyle(
     name='TOCHeading',
-    fontName='Helvetica-Bold',
+    fontName='TimesNewRoman-Bold',
     fontSize=20,
-    leading=24,
+    leading=30,
     spaceAfter=18,
     alignment=TA_CENTER,
     textColor=NAVY,
 ))
 styles.add(ParagraphStyle(
     name='TOCChapter',
-    fontName='Helvetica-Bold',
+    fontName='TimesNewRoman-Bold',
     fontSize=12,
-    leading=16,
+    leading=18,
     spaceAfter=4,
     spaceBefore=8,
     textColor=ROYAL,
@@ -231,9 +235,9 @@ styles.add(ParagraphStyle(
 ))
 styles.add(ParagraphStyle(
     name='TOCSection',
-    fontName='Helvetica',
+    fontName='TimesNewRoman',
     fontSize=10,
-    leading=14,
+    leading=15,
     spaceAfter=2,
     textColor=BODY_TEXT,
     leftIndent=18,
@@ -316,7 +320,7 @@ elements_list = [
     ("LI", "<b>Réceptionniste</b> : Assure l'accueil administratif des patients, procède à l'enregistrement de leurs dossiers et à la création des demandes d'analyses médicales."),
     ("LI", "<b>Spécialiste / Biologiste (SPECIALIST)</b> : Analyse et interprète les résultats bruts issus des analyses, puis valide définitivement les comptes-rendus médicaux destinés aux patients."),
     ("LI", "<b>Patient</b> : Acteur externe au circuit interne du laboratoire. Il accède à ses résultats validés et à son historique médical via un portail en ligne sécurisé et dédié."),
-    ("IMG", "images/diagrams/use_case_smart_lab.drawio.png", "Figure 2.1 : Diagramme de cas d'utilisation général du système SmartLab"),
+    ("IMG", "images/diagrams/use_case_diagram.png", "Figure 2.1 : Diagramme de cas d'utilisation général du système SmartLab"),
     ("H3", "2.3 Modélisation Structurelle : Diagramme de Classes du Noyau Métier"),
     ("P",  "Afin d'assurer une lisibilité optimale et d'éviter toute surcharge graphique susceptible de nuire à la compréhension du système, le diagramme de classes ci-après se concentre exclusivement sur les entités constituant le noyau métier fonctionnel de SmartLab. Les entités purement techniques ou d'infrastructure — telles que <i>AuditLog</i>, <i>SessionToken</i>, <i>Notification</i>, <i>AnalyticsEvent</i> ou <i>Message</i> — ont été volontairement exclues de cette représentation afin de mettre en évidence les relations structurelles essentielles."),
     ("IMG", "images/diagrams/diag_class.png", "Figure 2.2 : Diagramme de classes du noyau métier fonctionnel de SmartLab"),
@@ -551,12 +555,12 @@ def flush_lists():
     global list_items, nlist_items
     if list_items:
         final_story.append(ListFlowable(list_items, bulletType='bullet', start='•',
-                                        leftIndent=18, bulletFontName='Helvetica',
+                                        leftIndent=18, bulletFontName='TimesNewRoman',
                                         bulletFontSize=10, bulletColor=ROYAL))
         list_items = []
     if nlist_items:
         final_story.append(ListFlowable(nlist_items, bulletType='1', leftIndent=18,
-                                        bulletFontName='Helvetica-Bold',
+                                        bulletFontName='TimesNewRoman-Bold',
                                         bulletFontSize=10, bulletColor=STEEL))
         nlist_items = []
 
@@ -576,7 +580,7 @@ for item in elements_list:
         final_story.append(Spacer(1, 0.4*cm))
         # Chapter banner
         t = Table(
-            [[Paragraph(item[1], ParagraphStyle('CH2tmp', fontName='Helvetica-Bold',
+            [[Paragraph(item[1], ParagraphStyle('CH2tmp', fontName='TimesNewRoman-Bold',
                                                  fontSize=15, textColor=colors.white,
                                                  leading=19, alignment=TA_LEFT))]],
             colWidths=[doc.width],
@@ -619,7 +623,11 @@ for item in elements_list:
         flush_lists()
         final_story.append(Spacer(1, 0.3*cm))
         if os.path.exists(path):
-            img = Image(path, width=14*cm, height=9*cm, kind='proportional')
+            # Make class diagram larger for better visibility
+            if 'diag_class.png' in path:
+                img = Image(path, width=17*cm, height=12*cm, kind='proportional')
+            else:
+                img = Image(path, width=14*cm, height=9*cm, kind='proportional')
             # Centre the image in a borderless table
             img_table = Table([[img]], colWidths=[doc.width])
             img_table.setStyle(TableStyle([
@@ -635,7 +643,7 @@ for item in elements_list:
             placeholder.setStyle(TableStyle([
                 ('ALIGN',       (0,0), (-1,-1), 'CENTER'),
                 ('VALIGN',      (0,0), (-1,-1), 'MIDDLE'),
-                ('FONTNAME',    (0,0), (-1,-1), 'Helvetica-Oblique'),
+                ('FONTNAME',    (0,0), (-1,-1), 'TimesNewRoman-Italic'),
                 ('FONTSIZE',    (0,0), (-1,-1), 9),
                 ('TEXTCOLOR',   (0,0), (-1,-1), MUTED),
                 ('BOX',         (0,0), (-1,-1), 0.5, RULE),
