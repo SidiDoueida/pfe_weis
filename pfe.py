@@ -324,6 +324,7 @@ elements_list = [
     ("H3", "2.3 Modélisation Structurelle : Diagramme de Classes du Noyau Métier"),
     ("P",  "Afin d'assurer une lisibilité optimale et d'éviter toute surcharge graphique susceptible de nuire à la compréhension du système, le diagramme de classes ci-après se concentre exclusivement sur les entités constituant le noyau métier fonctionnel de SmartLab. Les entités purement techniques ou d'infrastructure — telles que <i>AuditLog</i>, <i>SessionToken</i>, <i>Notification</i>, <i>AnalyticsEvent</i> ou <i>Message</i> — ont été volontairement exclues de cette représentation afin de mettre en évidence les relations structurelles essentielles."),
     ("P",  "Bien que la classe <i>User</i> possède un attribut <i>role</i> permettant de distinguer les différents types d'utilisateurs (Administrateur, Technicien, Réceptionniste, Spécialiste, Patient), nous avons choisi de modéliser la classe <i>Specialist</i> comme une entité distincte pour plusieurs raisons architecturales et fonctionnelles. Premièrement, le spécialiste possède des attributs spécifiques (numéro d'agrément, spécialité médicale, certifications) qui ne s'appliquent pas aux autres types d'utilisateurs. Deuxièmement, cette séparation facilite l'extension future du système pour inclure d'autres professionnels de santé avec des profils distincts (radiologues, pathologistes, etc.). Enfin, cette modélisation respecte le principe de séparation des préoccupations (Separation of Concerns) en isolant la logique métier spécifique aux spécialistes biologiques de la logique d'authentification commune à tous les utilisateurs."),
+    ("P",  "Concernant les entités qui peuvent apparaître isolées dans le diagramme de classes, il est important de noter que certaines entités représentent des données de référence ou de configuration qui sont utilisées indirectement dans le système. Par exemple, les entités de configuration (telles que les définitions de types d'analyses ou les paramètres système) n'ont pas nécessairement de relations directes avec les entités métier principales car elles sont chargées au démarrage de l'application et référencées par leurs identifiants plutôt que par des relations objet. D'autres entités peuvent représenter des couches d'infrastructure ou des services qui communiquent via des appels API ou des événements asynchrones plutôt que par des relations directes de composition ou d'agrégation. Cette approche architecturale favorise la découplage des composants et améliore la maintenabilité et l'évolutivité du système."),
     ("IMG", "images/diagrams/diag_class.png", "Figure 2.2 : Diagramme de classes du noyau métier fonctionnel de SmartLab"),
     ("P",  "Cette modélisation épurée met en relief les entités pivots qui orchestrent le cycle de vie complet d'une analyse médicale — depuis la configuration multi-sites et l'enregistrement du patient jusqu'à la livraison sécurisée du compte-rendu biologique — et prépare une correspondance directe avec le schéma Prisma et le modèle relationnel PostgreSQL."),
     ("H3", "2.4 Conclusion du Chapitre"),
@@ -365,6 +366,16 @@ elements_list = [
     ("LI", "<b>Module de Notification</b> : Un service de notification événementielle est couplé au moteur de suivi du cycle de vie des analyses. Il déclenche automatiquement l'envoi de courriels ou de SMS au patient et au médecin prescripteur dès qu'un résultat d'analyse franchit l'état « Validé », réduisant ainsi les délais de communication entre le laboratoire et son écosystème clinique."),
     ("P",  "La Figure 3.7 présente le logo de jsPDF, la bibliothèque utilisée pour la génération programmatique des comptes-rendus médicaux en PDF. Cette solution garantit l'intégrité documentaire et la traçabilité des résultats validés, essentiels pour la conformité aux normes médicales."),
     ("IMG", "images/TechStack/jspdf-logo.png", "Figure 3.7 : Logo de la bibliothèque jsPDF"),
+    ("H3", "3.8 Architecture Globale de la Solution"),
+    ("P",  "L'architecture de SmartLab est organisée selon une approche en couches (Layered Architecture) qui sépare clairement les responsabilités et facilite la maintenance et l'évolutivité du système. Cette architecture repose sur quatre couches principales : la couche de présentation, la couche applicative, la couche d'accès aux données et la couche de persistance."),
+    ("P",  "La Figure 3.8 présente le diagramme d'architecture globale de SmartLab, illustrant la communication entre les différents composants et les flux de données échangés. Ce schéma met en évidence la séparation des préoccupations et les interfaces de communication entre chaque couche."),
+    ("IMG", "images/diagrams/architecture_diagram.png", "Figure 3.8 : Diagramme d'architecture globale de SmartLab"),
+    ("P",  "La communication entre les différentes couches s'effectue selon les principes suivants :"),
+    ("LI", "<b>Couche de Présentation (Frontend)</b> : Construite avec React et Next.js, cette couche gère l'interface utilisateur et les interactions. Elle communique avec la couche applicative via des API Routes et des Server Actions sécurisées. Les requêtes HTTP sont authentifiées via des tokens JWT et les données sensibles sont transmises exclusivement via HTTPS."),
+    ("LI", "<b>Couche Applicative (Backend)</b> : Implémentée avec Next.js Server Actions, cette couche contient la logique métier de SmartLab. Elle valide les requêtes, applique les règles de gestion des droits d'accès basées sur les rôles, et orchestre les opérations sur les données. Elle communique avec la couche d'accès aux données via le client Prisma typé."),
+    ("LI", "<b>Couche d'Accès aux Données (Data Access Layer)</b> : Assurée par Prisma ORM, cette couche fournit une interface sécurisée et typée pour interagir avec la base de données. Elle génère automatiquement les requêtes SQL optimisées, protège contre les injections SQL, et gère les transactions pour garantir l'intégrité des données."),
+    ("LI", "<b>Couche de Persistance (Database)</b> : PostgreSQL constitue le moteur de stockage persistant. Il assure les propriétés ACID, gère les contraintes d'intégrité référentielle, et fournit des mécanismes de contrôle d'accès au niveau des lignes (Row-Level Security) pour une isolation fine des données selon les rôles utilisateurs."),
+    ("P",  "Les flux de données principaux incluent : la création de demandes d'analyses (du patient vers la base de données via le réceptionniste), la saisie des résultats bruts (du technicien vers la base de données), la validation des résultats (du spécialiste vers la base de données avec déclenchement de notifications), et la consultation des résultats validés (du patient depuis le portail sécurisé). Chaque flux est sécurisé par des mécanismes d'authentification et d'autorisation à chaque couche."),
     ("PB", ""),
 
     # ══════════════════════════════════════════════════════════
@@ -782,9 +793,14 @@ for item in elements_list:
         flush_lists()
         final_story.append(Spacer(1, 0.3*cm))
         if os.path.exists(path):
-            # Make all figures larger for better visibility as requested by examiner
+            # Make class and use case diagrams much larger for better readability as requested by second examiner
             if 'diag_class.png' in path:
-                img = Image(path, width=18*cm, height=14*cm, kind='proportional')
+                img = Image(path, width=19*cm, height=15*cm, kind='proportional')
+            elif 'use_case' in path:
+                img = Image(path, width=18*cm, height=13*cm, kind='proportional')
+            elif 'TechStack' in path:
+                # Reduce technology logo sizes to take less page space
+                img = Image(path, width=6*cm, height=6*cm, kind='proportional')
             else:
                 img = Image(path, width=16*cm, height=11*cm, kind='proportional')
             # Centre the image in a borderless table
