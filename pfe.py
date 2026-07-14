@@ -800,7 +800,7 @@ for item in elements_list:
                 img = Image(path, width=18*cm, height=13*cm, kind='proportional')
             elif 'TechStack' in path:
                 # Reduce technology logo sizes to take less page space
-                img = Image(path, width=6*cm, height=6*cm, kind='proportional')
+                img = Image(path, width=4*cm, height=4*cm, kind='proportional')
             else:
                 img = Image(path, width=16*cm, height=11*cm, kind='proportional')
             # Centre the image in a borderless table

@@ -9,6 +9,13 @@ __pycache__/
 *.pyo
 *.pyd
 
+# Node.js dependencies & logs
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
 # Environment files
 .env
 .env.*
@@ -16,3 +23,10 @@ __pycache__/
 # Local/generated files
 *.log
 MOHAMED_WEIS_PFE_RAPPORT_LATEST.pdf
+
+# Redundant archives
+*.zip
+
+# Generated PowerPoint outputs
+**/output_pptx/
+
