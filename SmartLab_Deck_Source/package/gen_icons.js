@@ -16,10 +16,10 @@ if (!fs.existsSync(OUT)) fs.mkdirSync(OUT, { recursive: true });
 // name -> [component, color]
 const icons = {
   // problem icons
-  db_scatter: [fa.FaDatabase, 'C53030'],
-  clock_flow: [fa.FaClockRotateLeft, 'C53030'],
-  shield_alert: [fa.FaShieldHalved, 'C53030'],
-  phone_alert: [fa.FaPhoneSlash, 'C53030'],
+  db_scatter: [fa.FaDatabase, 'FFFFFF'],
+  clock_flow: [fa.FaClockRotateLeft, 'FFFFFF'],
+  shield_alert: [fa.FaShieldHalved, 'FFFFFF'],
+  phone_alert: [fa.FaPhoneSlash, 'FFFFFF'],
   // objectives
   dashboard: [fa.FaChartLine, 'FFFFFF'],
   lock: [fa.FaLock, 'FFFFFF'],
@@ -33,9 +33,9 @@ const icons = {
   specialist: [fa.FaUserDoctor, '2B6CB0'],
   patient: [fa.FaUser, '2B6CB0'],
   // architecture
-  browser: [fa.FaWindowMaximize, '1A365D'],
-  server: [fa.FaServer, '1A365D'],
-  database: [fa.FaDatabase, '1A365D'],
+  browser: [fa.FaWindowMaximize, 'FFFFFF'],
+  server: [fa.FaServer, 'FFFFFF'],
+  database: [fa.FaDatabase, 'FFFFFF'],
   docker_box: [fa.FaBox, '1A365D'],
   arrow_right: [fa.FaArrowRight, '2B6CB0'],
   // i18n / security
