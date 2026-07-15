@@ -31,10 +31,6 @@ pres.defineSlideMaster({
 });
 
 function footer(slide, num, dark = false) {
-  slide.addText('SmartLab — Mémoire de Fin d\'Études', {
-    x: 0.5, y: H - 0.42, w: 6, h: 0.3, fontFace: BODY_FONT, fontSize: 9,
-    color: dark ? 'A0AEC0' : MUTED, align: 'left',
-  });
   slide.addText(String(num), {
     x: W - 1.0, y: H - 0.42, w: 0.5, h: 0.3, fontFace: BODY_FONT, fontSize: 9,
     color: dark ? 'A0AEC0' : MUTED, align: 'right',
@@ -249,10 +245,10 @@ function title(slide, text, opts = {}) {
   title(s, 'Diagramme de Cas d\'Utilisation');
 
   const iw = 1003, ih = 798, ratio = iw / ih;
-  const maxW = 9.7, maxH = 4.9;
+  const maxW = 11.5, maxH = 5.8;
   let dw = maxW, dh = dw / ratio;
   if (dh > maxH) { dh = maxH; dw = dh * ratio; }
-  const dx = (W - dw) / 2, dy = 1.95;
+  const dx = (W - dw) / 2, dy = 1.75;
   s.addShape('roundRect', { x: dx - 0.15, y: dy - 0.15, w: dw + 0.3, h: dh + 0.3, rectRadius: 0.06, fill: { color: WHITE }, line: { color: RULE, width: 1.5 }, shadow: { type: 'outer', color: '1A365D', opacity: 0.18, blur: 8, offset: 3, angle: 90 } });
   s.addImage({ path: IMG('diagrams/use_case_diagram.png'), x: dx, y: dy, w: dw, h: dh });
   s.addText('Figure 2.1 — Cinq acteurs, périmètre fonctionnel complet du cycle d\'analyse', {
@@ -271,10 +267,10 @@ function title(slide, text, opts = {}) {
   title(s, 'Diagramme de Classes du Noyau Métier', { dark: true });
 
   const iw = 956, ih = 1145, ratio = iw / ih;
-  const maxH = 5.5, maxW = 5.6;
+  const maxH = 6.0, maxW = 10.5;
   let dh = maxH, dw = dh * ratio;
   if (dw > maxW) { dw = maxW; dh = dw / ratio; }
-  const dx = 0.7, dy = 1.85;
+  const dx = 0.7, dy = 1.65;
   s.addShape('rect', { x: dx - 0.1, y: dy - 0.1, w: dw + 0.2, h: dh + 0.2, fill: { color: WHITE }, line: { type: 'none' } });
   s.addImage({ path: IMG('diagrams/diag_class.png'), x: dx, y: dy, w: dw, h: dh });
 
