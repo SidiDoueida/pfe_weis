@@ -211,15 +211,16 @@ function title(slide, text, opts = {}) {
   sectionTag(s, 'Modélisation fonctionnelle');
   title(s, 'Diagramme de Cas d\'Utilisation');
 
-  const iw = 1003, ih = 798, ratio = iw / ih;
-  const maxW = 11.5, maxH = 5.8;
+  // Real image dimensions: 1049 × 854 (landscape ratio ≈ 1.228)
+  const iw = 1049, ih = 854, ratio = iw / ih;
+  const maxW = 12.5, maxH = 5.6;
   let dw = maxW, dh = dw / ratio;
   if (dh > maxH) { dh = maxH; dw = dh * ratio; }
-  const dx = (W - dw) / 2, dy = 1.75;
+  const dx = (W - dw) / 2, dy = 1.55;
   s.addShape('roundRect', { x: dx - 0.15, y: dy - 0.15, w: dw + 0.3, h: dh + 0.3, rectRadius: 0.06, fill: { color: WHITE }, line: { color: RULE, width: 1.5 }, shadow: { type: 'outer', color: '1A365D', opacity: 0.18, blur: 8, offset: 3, angle: 90 } });
   s.addImage({ path: IMG('diagrams/use_case_diagram.png'), x: dx, y: dy, w: dw, h: dh });
   s.addText('Figure 2.1 — Cinq acteurs, périmètre fonctionnel complet du cycle d\'analyse', {
-    x: 0.6, y: dy + dh + 0.25, w: 12.1, h: 0.4, fontFace: BODY_FONT, fontSize: 11, italic: true, color: MUTED, align: 'center',
+    x: 0.6, y: dy + dh + 0.22, w: 12.1, h: 0.4, fontFace: BODY_FONT, fontSize: 11, italic: true, color: MUTED, align: 'center',
   });
   footer(s, 6);
 }
