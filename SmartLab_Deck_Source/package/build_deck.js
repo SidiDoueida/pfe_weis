@@ -409,18 +409,28 @@ function title(slide, text, opts = {}) {
   sectionTag(s, 'Interfaces Fonctionnelles');
   title(s, 'Création des Demandes d\'Analyses');
 
-  placeContainImage(s, IMG('implementations_images/7.png'), 8.05, 1.95, 4.65, 4.85, 1003, 944, RULE);
+  // Image 7.png — real size 1003×944 (ratio ≈ 1.062, nearly square)
+  // Place large on the left: box 7.8" wide × 5.25" tall
+  placeContainImage(s, IMG('implementations_images/7.png'), 0.5, 1.9, 7.8, 5.25, 1003, 944, RULE);
 
-  const bullets = [
-    'Cycle de vie : admission à formalisation demande.',
-    'Validation champs obligatoires temps réel.',
-    'Classification automatique par catégorie.',
+  // 3 feature cards stacked on the right
+  const bullets12 = [
+    ['sitemap', 'Cycle de vie complet', 'De l\'admission du patient à la formalisation de la demande.'],
+    ['check', 'Validation temps réel', 'Vérification des champs obligatoires à la saisie.'],
+    ['clipboard', 'Classification auto', 'Catégorisation automatique par type d\'analyse.'],
   ];
-  let by = 2.1;
-  bullets.forEach(b => {
-    s.addShape('oval', { x: 0.6, y: by + 0.08, w: 0.14, h: 0.14, fill: { color: ROYAL }, line: { type: 'none' } });
-    s.addText(b, { x: 0.95, y: by - 0.12, w: 6.7, h: 0.85, fontFace: BODY_FONT, fontSize: 13.5, color: BODY, lineSpacingMultiple: 1.3, valign: 'top' });
-    by += 1.05;
+  let by12 = 2.05;
+  bullets12.forEach(b => {
+    s.addShape('roundRect', { x: 8.6, y: by12, w: 4.45, h: 1.5, rectRadius: 0.08,
+      fill: { color: LIGHT }, line: { type: 'none' } });
+    s.addShape('roundRect', { x: 8.8, y: by12 + 0.2, w: 0.55, h: 0.55, rectRadius: 0.09,
+      fill: { color: ROYAL }, line: { type: 'none' } });
+    s.addImage({ path: ICO(b[0]), x: 8.94, y: by12 + 0.34, w: 0.27, h: 0.27 });
+    s.addText(b[1], { x: 9.5, y: by12 + 0.18, w: 3.35, h: 0.38,
+      fontFace: BODY_FONT, fontSize: 12.5, bold: true, color: NAVY });
+    s.addText(b[2], { x: 9.5, y: by12 + 0.56, w: 3.35, h: 0.78,
+      fontFace: BODY_FONT, fontSize: 10.5, color: BODY, lineSpacingMultiple: 1.2 });
+    by12 += 1.65;
   });
   footer(s, 12);
 }
