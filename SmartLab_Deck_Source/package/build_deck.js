@@ -108,7 +108,7 @@ function title(slide, text, opts = {}) {
     ['03', 'Analyse & Modélisation', 'Acteurs, cas d\'utilisation, diagramme de classes'],
     ['04', 'Environnement Technologique', 'Stack applicative et architecture'],
     ['05', 'Implémentation', 'Interfaces, i18n, portail patient, BI'],
-    ['06', 'Tests, Bilan & Perspectives', 'Validation du système et axes d\'évolution'],
+    ['06', 'Bilan & Perspectives', 'Synthèse du travail et perspectives d\'évolution'],
   ];
   const colW = 5.85, gx = 0.4, startX = 0.6, startY = 1.95, rowH = 1.55;
   items.forEach((it, i) => {
@@ -559,45 +559,7 @@ function title(slide, text, opts = {}) {
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 20 — TESTS & VALIDATION
-// ════════════════════════════════════════════════════════════════
-{
-  const s = pres.addSlide();
-  sectionTag(s, 'Chapitre IV — Tests & Validation');
-  title(s, 'Stratégie de Tests & Résultats');
-
-  const strat = [
-    ['test_tube', 'Tests unitaires', 'Composants isolés : calculs, validations de formulaires, générateurs PDF.'],
-    ['bug', 'Tests d\'intégration', 'Cohérence des interactions entre modules et intégrité des flux de données.'],
-    ['clipboard', 'Tests fonctionnels', 'Simulation de scénarios réels validant les cas d\'utilisation définis.'],
-  ];
-  const cw = 3.85, gap = 0.2, startX = 0.6, y = 1.95;
-  strat.forEach((st, i) => {
-    const x = startX + i * (cw + gap);
-    s.addShape('roundRect', { x, y, w: cw, h: 2.05, rectRadius: 0.08, fill: { color: NAVY }, line: { type: 'none' } });
-    s.addShape('roundRect', { x: x + 0.22, y: y + 0.22, w: 0.55, h: 0.55, rectRadius: 0.1, fill: { color: STEEL }, line: { type: 'none' } });
-    s.addImage({ path: ICO(st[0]), x: x + 0.35, y: y + 0.35, w: 0.3, h: 0.3 });
-    s.addText(st[1], { x: x + 0.22, y: y + 0.9, w: cw - 0.44, h: 0.35, fontFace: BODY_FONT, fontSize: 13.5, bold: true, color: WHITE });
-    s.addText(st[2], { x: x + 0.22, y: y + 1.25, w: cw - 0.44, h: 0.7, fontFace: BODY_FONT, fontSize: 10.5, color: 'CADCFC', lineSpacingMultiple: 1.2 });
-  });
-
-  const results = [
-    'Conformité fonctionnelle — cas d\'utilisation validés avec succès',
-    'Sécurité des données — RBAC testé et confirmé',
-    'Performance & stabilité — temps de réponse conformes',
-    'Compatibilité multilingue — i18n et RTL/LTR validés',
-  ];
-  let ry = 4.35;
-  results.forEach(r => {
-    s.addImage({ path: ICO('check'), x: 0.65, y: ry, w: 0.32, h: 0.32 });
-    s.addText(r, { x: 1.1, y: ry - 0.04, w: 11.2, h: 0.4, fontFace: BODY_FONT, fontSize: 13, color: BODY, valign: 'middle' });
-    ry += 0.55;
-  });
-  footer(s, 20);
-}
-
-// ════════════════════════════════════════════════════════════════
-// SLIDE 21 — CONCLUSION / BILAN
+// SLIDE 20 — CONCLUSION / BILAN
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -623,11 +585,11 @@ function title(slide, text, opts = {}) {
     s.addText(p[1], { x: x + 0.22, y: y + 1.0, w: cw - 0.44, h: 0.75, fontFace: BODY_FONT, fontSize: 13.5, bold: true, color: WHITE, lineSpacingMultiple: 1.15 });
     s.addText(p[2], { x: x + 0.22, y: y + 1.85, w: cw - 0.44, h: 1.35, fontFace: BODY_FONT, fontSize: 11, color: 'CADCFC', lineSpacingMultiple: 1.25 });
   });
-  footer(s, 21, true);
+  footer(s, 20, true);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 22 — PERSPECTIVES
+// SLIDE 21 — PERSPECTIVES
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -652,11 +614,11 @@ function title(slide, text, opts = {}) {
   s.addText('SmartLab pose les fondements d\'un écosystème numérique de santé performant et évolutif, capable d\'accompagner la transformation digitale des laboratoires d\'analyses médicales.', {
     x: 0.6, y: 5.85, w: 12.1, h: 0.75, fontFace: BODY_FONT, fontSize: 12.5, italic: true, color: STEEL, align: 'center', lineSpacingMultiple: 1.25,
   });
-  footer(s, 22);
+  footer(s, 21);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 23 — MERCI / QUESTIONS
+// SLIDE 22 — MERCI / QUESTIONS
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
