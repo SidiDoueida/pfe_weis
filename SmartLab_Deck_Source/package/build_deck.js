@@ -443,31 +443,32 @@ function title(slide, text, opts = {}) {
   sectionTag(s, 'Interfaces Fonctionnelles');
   title(s, 'Suivi & Consultation d\'un Dossier');
 
-  // 8.png: 1294×601 (wide banner, ratio 2.153) — show as top strip
-  placeContainImage(s, IMG('implementations_images/8.png'), 0.55, 1.72, 12.2, 2.55, 1294, 601, RULE);
+  // Left Column: List screenshot 8.png (1294×601, ratio 2.153)
+  placeContainImage(s, IMG('implementations_images/8.png'), 0.6, 1.8, 5.8, 2.7, 1294, 601, RULE);
   s.addText('Liste & historique des demandes', {
-    x: 0.55, y: 4.33, w: 12.2, h: 0.28, fontFace: BODY_FONT, fontSize: 10.5, italic: true, color: MUTED, align: 'center',
+    x: 0.6, y: 4.55, w: 5.8, h: 0.3, fontFace: BODY_FONT, fontSize: 11, italic: true, color: MUTED, align: 'center',
   });
 
-  // 9.png: 1320×970 (ratio 1.361) — show as inset detail on right
-  placeContainImage(s, IMG('implementations_images/9.png'), 6.95, 4.72, 5.9, 2.42, 1320, 970, RULE);
-  s.addText('Fiche détaillée & export compte-rendu', {
-    x: 6.95, y: 7.18, w: 5.9, h: 0.25, fontFace: BODY_FONT, fontSize: 10, italic: true, color: MUTED, align: 'center',
-  });
-
-  // Key points bottom-left
+  // Left Column: Key points stacked under the list screenshot
   const pts13 = [
-    ['clock_flow', 'Statuts en temps réel', 'PENDING → IN_PROGRESS → COMPLETED → VALIDATED'],
-    ['file_export', 'Export compte-rendu', 'Téléchargement PDF du rapport officiel.'],
+    ['clock_flow', 'Statuts en temps réel', 'Suivi du cycle : PENDING → IN_PROGRESS → COMPLETED → VALIDATED.'],
+    ['file_export', 'Export compte-rendu', 'Téléchargement direct en PDF du rapport officiel signé.'],
   ];
-  let py13 = 4.72;
+  let py13 = 4.95;
   pts13.forEach(p => {
-    s.addShape('roundRect', { x: 0.55, y: py13, w: 0.52, h: 0.52, rectRadius: 0.08, fill: { color: ROYAL }, line: { type: 'none' } });
-    s.addImage({ path: ICO(p[0]), x: 0.69, y: py13 + 0.13, w: 0.26, h: 0.26 });
-    s.addText(p[1], { x: 1.2, y: py13, w: 5.55, h: 0.3, fontFace: BODY_FONT, fontSize: 11.5, bold: true, color: NAVY });
-    s.addText(p[2], { x: 1.2, y: py13 + 0.28, w: 5.55, h: 0.3, fontFace: BODY_FONT, fontSize: 9.5, color: BODY });
-    py13 += 1.1;
+    s.addShape('roundRect', { x: 0.6, y: py13, w: 0.52, h: 0.52, rectRadius: 0.08, fill: { color: ROYAL }, line: { type: 'none' } });
+    s.addImage({ path: ICO(p[0]), x: 0.74, y: py13 + 0.13, w: 0.26, h: 0.26 });
+    s.addText(p[1], { x: 1.25, y: py13 - 0.04, w: 5.15, h: 0.3, fontFace: BODY_FONT, fontSize: 12, bold: true, color: NAVY });
+    s.addText(p[2], { x: 1.25, y: py13 + 0.26, w: 5.15, h: 0.35, fontFace: BODY_FONT, fontSize: 9.5, color: BODY });
+    py13 += 0.95;
   });
+
+  // Right Column: Detail screenshot 9.png (1320×970, ratio 1.361) — made large and highly visible
+  placeContainImage(s, IMG('implementations_images/9.png'), 6.8, 1.8, 5.9, 4.8, 1320, 970, RULE);
+  s.addText('Fiche détaillée & actions de validation', {
+    x: 6.8, y: 6.65, w: 5.9, h: 0.3, fontFace: BODY_FONT, fontSize: 11, italic: true, color: MUTED, align: 'center',
+  });
+
   footer(s, 13);
 }
 
