@@ -443,7 +443,31 @@ function title(slide, text, opts = {}) {
   sectionTag(s, 'Interfaces Fonctionnelles');
   title(s, 'Suivi & Consultation d\'un Dossier');
 
-  placeScreenshotPair(s, 'implementations_images/8.png', 'Liste et historique des demandes', 'implementations_images/9.png', 'Fiche détaillée & export du compte-rendu', 1.95, true);
+  // 8.png: 1294×601 (wide banner, ratio 2.153) — show as top strip
+  placeContainImage(s, IMG('implementations_images/8.png'), 0.55, 1.72, 12.2, 2.55, 1294, 601, RULE);
+  s.addText('Liste & historique des demandes', {
+    x: 0.55, y: 4.33, w: 12.2, h: 0.28, fontFace: BODY_FONT, fontSize: 10.5, italic: true, color: MUTED, align: 'center',
+  });
+
+  // 9.png: 1320×970 (ratio 1.361) — show as inset detail on right
+  placeContainImage(s, IMG('implementations_images/9.png'), 6.95, 4.72, 5.9, 2.42, 1320, 970, RULE);
+  s.addText('Fiche détaillée & export compte-rendu', {
+    x: 6.95, y: 7.18, w: 5.9, h: 0.25, fontFace: BODY_FONT, fontSize: 10, italic: true, color: MUTED, align: 'center',
+  });
+
+  // Key points bottom-left
+  const pts13 = [
+    ['clock_flow', 'Statuts en temps réel', 'PENDING → IN_PROGRESS → COMPLETED → VALIDATED'],
+    ['file_export', 'Export compte-rendu', 'Téléchargement PDF du rapport officiel.'],
+  ];
+  let py13 = 4.72;
+  pts13.forEach(p => {
+    s.addShape('roundRect', { x: 0.55, y: py13, w: 0.52, h: 0.52, rectRadius: 0.08, fill: { color: ROYAL }, line: { type: 'none' } });
+    s.addImage({ path: ICO(p[0]), x: 0.69, y: py13 + 0.13, w: 0.26, h: 0.26 });
+    s.addText(p[1], { x: 1.2, y: py13, w: 5.55, h: 0.3, fontFace: BODY_FONT, fontSize: 11.5, bold: true, color: NAVY });
+    s.addText(p[2], { x: 1.2, y: py13 + 0.28, w: 5.55, h: 0.3, fontFace: BODY_FONT, fontSize: 9.5, color: BODY });
+    py13 += 1.1;
+  });
   footer(s, 13);
 }
 
@@ -455,25 +479,23 @@ function title(slide, text, opts = {}) {
   sectionTag(s, 'Interfaces Fonctionnelles');
   title(s, 'Business Intelligence & Performance');
 
-  placeContainImage(s, IMG('implementations_images/10.png'), 0.6, 2.55, 7.55, 3.9, 1294, 601, RULE);
+  // 10.png: real size 1320×970 (ratio ≈ 1.361) — was incorrectly coded as 1294×601
+  placeContainImage(s, IMG('implementations_images/10.png'), 0.5, 1.72, 8.5, 5.4, 1320, 970, RULE);
 
   const stats = [
-    ['gauge', 'TAT', 'Délai moyen de traitement'],
-    ['chart_bar', 'Popularité', 'Examens les plus prescrits'],
-    ['team', 'Classement', 'Efficacité par spécialiste'],
+    ['gauge', 'TAT moyen', 'Délai de traitement par analyse.'],
+    ['chart_bar', 'Popularité', 'Examens les plus prescrits.'],
+    ['team', 'Performance', 'Classement par spécialiste.'],
+    ['heartbeat', 'Taux d\'anomalie', 'Détection automatique des résultats anormaux.'],
   ];
-  let sx = 8.45;
-  stats.forEach(st => {
-    s.addShape('roundRect', { x: sx, y: 2.15, w: 4.25, h: 1.35, rectRadius: 0.08, fill: { color: LIGHT }, line: { type: 'none' } });
-  });
-  const cardY = [2.15, 3.6, 5.05];
+  const cardY14 = [1.72, 2.95, 4.18, 5.41];
   stats.forEach((st, i) => {
-    const y = cardY[i];
-    s.addShape('roundRect', { x: 8.45, y, w: 4.25, h: 1.3, rectRadius: 0.08, fill: { color: LIGHT }, line: { type: 'none' } });
-    s.addShape('oval', { x: 8.65, y: y + 0.28, w: 0.72, h: 0.72, fill: { color: ROYAL }, line: { type: 'none' } });
-    s.addImage({ path: ICO(st[0]), x: 8.83, y: y + 0.46, w: 0.38, h: 0.38 });
-    s.addText(st[1], { x: 9.55, y: y + 0.16, w: 3.0, h: 0.4, fontFace: BODY_FONT, fontSize: 13.5, bold: true, color: NAVY });
-    s.addText(st[2], { x: 9.55, y: y + 0.58, w: 3.0, h: 0.6, fontFace: BODY_FONT, fontSize: 11, color: BODY, lineSpacingMultiple: 1.15 });
+    const y = cardY14[i];
+    s.addShape('roundRect', { x: 9.2, y, w: 3.85, h: 1.1, rectRadius: 0.08, fill: { color: LIGHT }, line: { type: 'none' } });
+    s.addShape('oval', { x: 9.38, y: y + 0.19, w: 0.68, h: 0.68, fill: { color: ROYAL }, line: { type: 'none' } });
+    s.addImage({ path: ICO(st[0]), x: 9.55, y: y + 0.36, w: 0.34, h: 0.34 });
+    s.addText(st[1], { x: 10.2, y: y + 0.1, w: 2.65, h: 0.35, fontFace: BODY_FONT, fontSize: 12, bold: true, color: NAVY });
+    s.addText(st[2], { x: 10.2, y: y + 0.46, w: 2.65, h: 0.52, fontFace: BODY_FONT, fontSize: 9.5, color: BODY, lineSpacingMultiple: 1.15 });
   });
   footer(s, 14);
 }
@@ -486,7 +508,32 @@ function title(slide, text, opts = {}) {
   sectionTag(s, 'Interfaces Fonctionnelles');
   title(s, 'Administration & Gestion des Utilisateurs');
 
-  placeScreenshotPair(s, 'implementations_images/11.png', 'Panneau de gestion des comptes (rôles, statut)', 'implementations_images/12.png', 'Formulaire de création & attribution des droits', 1.95, true);
+  // 11.png: 1120×442 (very wide banner, ratio 2.53) — top strip
+  placeContainImage(s, IMG('implementations_images/11.png'), 0.55, 1.72, 12.2, 2.55, 1120, 442, RULE);
+  s.addText('Panneau de gestion des comptes — rôles & statuts', {
+    x: 0.55, y: 4.33, w: 12.2, h: 0.28, fontFace: BODY_FONT, fontSize: 10.5, italic: true, color: MUTED, align: 'center',
+  });
+
+  // 12.png: 1125×631 (ratio 1.783) — bottom detail, left side
+  placeContainImage(s, IMG('implementations_images/12.png'), 0.55, 4.68, 7.0, 2.42, 1125, 631, RULE);
+  s.addText('Formulaire de création & attribution des droits', {
+    x: 0.55, y: 7.14, w: 7.0, h: 0.25, fontFace: BODY_FONT, fontSize: 10, italic: true, color: MUTED, align: 'center',
+  });
+
+  // Feature highlights right side
+  const feats15 = [
+    ['lock', 'RBAC — 5 rôles', 'Admin · Technicien · Spécialiste · Réceptionniste · Patient.'],
+    ['toggle', 'Activation/Blocage', 'Contrôle du statut de chaque compte utilisateur.'],
+  ];
+  let fy15 = 4.85;
+  feats15.forEach(f => {
+    s.addShape('roundRect', { x: 7.8, y: fy15, w: 5.2, h: 1.0, rectRadius: 0.08, fill: { color: LIGHT }, line: { type: 'none' } });
+    s.addShape('roundRect', { x: 8.0, y: fy15 + 0.2, w: 0.55, h: 0.55, rectRadius: 0.08, fill: { color: ROYAL }, line: { type: 'none' } });
+    s.addImage({ path: ICO(f[0]), x: 8.14, y: fy15 + 0.34, w: 0.27, h: 0.27 });
+    s.addText(f[1], { x: 8.7, y: fy15 + 0.12, w: 4.1, h: 0.32, fontFace: BODY_FONT, fontSize: 12, bold: true, color: NAVY });
+    s.addText(f[2], { x: 8.7, y: fy15 + 0.46, w: 4.1, h: 0.42, fontFace: BODY_FONT, fontSize: 9.5, color: BODY });
+    fy15 += 1.1;
+  });
   footer(s, 15);
 }
 
@@ -499,23 +546,13 @@ function title(slide, text, opts = {}) {
   sectionTag(s, 'Portail Patient', true);
   title(s, '« Mon Portail Santé »', { dark: true });
 
-  placeContainImage(s, IMG('implementations_images/13.png'), 0.75, 1.95, 3.55, 4.9, 1147, 998, '2B4A78', true);
-  placeContainImage(s, IMG('implementations_images/14.png'), 4.65, 1.95, 3.55, 4.9, 1158, 781, '2B4A78', true);
+  // 13.png: 1147×998 (ratio 1.149) — larger boxes, use more of the slide
+  placeContainImage(s, IMG('implementations_images/13.png'), 0.5, 1.62, 5.5, 5.35, 1147, 998, '2B4A78', true);
+  // 14.png: 1158×781 (ratio 1.483)
+  placeContainImage(s, IMG('implementations_images/14.png'), 6.3, 1.62, 5.5, 5.35, 1158, 781, '2B4A78', true);
 
-  s.addText('Tableau de bord patient', { x: 0.75, y: 6.03, w: 3.55, h: 0.35, fontFace: BODY_FONT, fontSize: 11, bold: true, color: 'CADCFC', align: 'center' });
-  s.addText('Résultats — export PDF / FHIR', { x: 4.65, y: 6.03, w: 3.55, h: 0.35, fontFace: BODY_FONT, fontSize: 11, bold: true, color: 'CADCFC', align: 'center' });
-
-  const exp = [
-    ['file_export', 'Export PDF', 'Compte-rendu officiel imprimable.'],
-    ['link', 'Export FHIR', 'Format JSON standardisé santé.'],
-  ];
-  let ey = 2.2;
-  exp.forEach(e => {
-    s.addImage({ path: ICO(e[0]), x: 8.65, y: ey, w: 0.42, h: 0.42 });
-    s.addText(e[1], { x: 9.2, y: ey - 0.06, w: 3.4, h: 0.35, fontFace: BODY_FONT, fontSize: 13, bold: true, color: WHITE });
-    s.addText(e[2], { x: 9.2, y: ey + 0.3, w: 3.4, h: 0.55, fontFace: BODY_FONT, fontSize: 10.5, color: 'CADCFC', lineSpacingMultiple: 1.15 });
-    ey += 1.05;
-  });
+  s.addText('Tableau de bord patient', { x: 0.5, y: 7.03, w: 5.5, h: 0.3, fontFace: BODY_FONT, fontSize: 11, bold: true, color: 'CADCFC', align: 'center' });
+  s.addText('Résultats — export PDF / FHIR', { x: 6.3, y: 7.03, w: 5.5, h: 0.3, fontFace: BODY_FONT, fontSize: 11, bold: true, color: 'CADCFC', align: 'center' });
   footer(s, 16, true);
 }
 
@@ -527,16 +564,22 @@ function title(slide, text, opts = {}) {
   sectionTag(s, 'Portail Patient');
   title(s, 'Historique Médical Chronologique');
 
-  placeContainImage(s, IMG('implementations_images/15.png'), 0.6, 1.95, 8.3, 5.05, 1158, 781, RULE);
+  // 15.png: 1158×781 (ratio ≈ 1.483) — use most of slide width
+  placeContainImage(s, IMG('implementations_images/15.png'), 0.5, 1.65, 9.2, 5.5, 1158, 781, RULE);
 
-  s.addImage({ path: ICO('timeline'), x: 9.35, y: 2.2, w: 0.5, h: 0.5 });
-  s.addShape('roundRect', { x: 9.2, y: 2.1, w: 0.7, h: 0.7, rectRadius: 0.12, fill: { color: ROYAL }, line: { type: 'none' } });
-  s.addImage({ path: ICO('timeline'), x: 9.38, y: 2.28, w: 0.34, h: 0.34 });
-  s.addText('Événements médicaux horodatés : demande, prélèvement, résultat, validation.', {
-    x: 9.2, y: 3.0, w: 3.4, h: 1.2, fontFace: BODY_FONT, fontSize: 12.5, color: BODY, lineSpacingMultiple: 1.3,
-  });
-  s.addText('Vue longitudinale facilitant dialogue patient-médecin.', {
-    x: 9.2, y: 4.4, w: 3.4, h: 0.8, fontFace: BODY_FONT, fontSize: 12.5, italic: true, color: STEEL, lineSpacingMultiple: 1.3,
+  // Right-side feature cards (fixed: removed duplicate icon)
+  const feats17 = [
+    ['timeline', 'Chronologie', 'Événements horodatés : demande, prélèvement, résultat, validation.'],
+    ['patient', 'Vue longitudinale', 'Facilite le dialogue patient-médecin sur l\'historique complet.'],
+  ];
+  let fy17 = 2.0;
+  feats17.forEach(f => {
+    s.addShape('roundRect', { x: 9.95, y: fy17, w: 3.1, h: 2.15, rectRadius: 0.08, fill: { color: LIGHT }, line: { type: 'none' } });
+    s.addShape('roundRect', { x: 10.12, y: fy17 + 0.18, w: 0.58, h: 0.58, rectRadius: 0.09, fill: { color: ROYAL }, line: { type: 'none' } });
+    s.addImage({ path: ICO(f[0]), x: 10.27, y: fy17 + 0.33, w: 0.28, h: 0.28 });
+    s.addText(f[1], { x: 10.12, y: fy17 + 0.88, w: 2.75, h: 0.38, fontFace: BODY_FONT, fontSize: 12.5, bold: true, color: NAVY });
+    s.addText(f[2], { x: 10.12, y: fy17 + 1.3, w: 2.75, h: 0.72, fontFace: BODY_FONT, fontSize: 10, color: BODY, lineSpacingMultiple: 1.2 });
+    fy17 += 2.35;
   });
   footer(s, 17);
 }
