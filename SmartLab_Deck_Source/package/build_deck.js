@@ -314,80 +314,95 @@ function title(slide, text, opts = {}) {
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 10 — I18N / RTL-LTR
+// SLIDE 10 — AUTHENTIFICATION : MULTILINGUE & SÉCURISÉE
+// (combiné : i18n RTL/LTR + module sécurité)
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
-  sectionTag(s, 'Internationalisation');
-  title(s, 'Support Multilingue & Adaptation RTL / LTR');
+  s.background = { color: NAVY };
+  sectionTag(s, 'Authentification — Internationalisation & Sécurité', true);
+  title(s, 'Module d\'Authentification — Multilingue & Sécurisé', { dark: true });
 
-  const capA = 'Authentification — Arabe (RTL)';
-  const capB = 'Authentification — Français (LTR)';
-  placeScreenshotPair(s, 'implementations_images/1.png', capA, 'implementations_images/2.png', capB, 1.95);
-
-  const bullets = [
-    { text: 'Trois langues : Arabe · Français · Anglais, commutation instantanée.', options: { bullet: { code: '25CF' }, color: BODY, fontSize: 11.5 } },
-    { text: 'Inversion RTL/LTR automatique : formulaires, menus, tableaux.', options: { bullet: { code: '25CF' }, color: BODY, fontSize: 11.5, breakLine: true } },
+  // ── 3 portrait screenshots side by side (677×963 each) ──
+  const imgs10 = [
+    ['implementations_images/1.png', 'Arabe (RTL)'],
+    ['implementations_images/2.png', 'Français (LTR)'],
+    ['implementations_images/3.png', 'Interface Sécurisée'],
   ];
-  s.addText(bullets, { x: 9.15, y: 2.1, w: 3.55, h: 4.4, fontFace: BODY_FONT, lineSpacingMultiple: 1.25, paraSpaceAfter: 14, valign: 'top' });
-  footer(s, 10);
+  const cw10 = 3.6, gap10 = 0.35, startX10 = (W - (3 * cw10 + 2 * gap10)) / 2;
+  const boxH10 = 4.55, imgY10 = 1.65;
+  imgs10.forEach((it, i) => {
+    const x = startX10 + i * (cw10 + gap10);
+    // dark frame with subtle border
+    s.addShape('roundRect', { x, y: imgY10, w: cw10, h: boxH10, rectRadius: 0.07,
+      fill: { color: '15294A' }, line: { color: '2B4A78', width: 1.5 } });
+    // contain image: 677×963 ratio ≈ 0.703
+    const ratio10 = 677 / 963;
+    let dw10 = cw10 - 0.2, dh10 = dw10 / ratio10;
+    if (dh10 > boxH10 - 0.2) { dh10 = boxH10 - 0.2; dw10 = dh10 * ratio10; }
+    const dx10 = x + (cw10 - dw10) / 2, dy10 = imgY10 + (boxH10 - dh10) / 2;
+    s.addImage({ path: IMG(it[0]), x: dx10, y: dy10, w: dw10, h: dh10 });
+    // caption
+    s.addText(it[1], { x, y: imgY10 + boxH10 + 0.12, w: cw10, h: 0.32,
+      fontFace: BODY_FONT, fontSize: 11.5, bold: true, color: 'CADCFC', align: 'center' });
+  });
+
+  // ── Security feature badges at the bottom ──
+  const feats10 = [
+    ['ban', 'Anti force-brute'],
+    ['fingerprint', 'Validation compte'],
+    ['sitemap', 'Routage par rôle'],
+    ['globe', '3 langues · RTL/LTR'],
+  ];
+  const fw = 2.9, fgap = 0.28, fstartX = (W - (4 * fw + 3 * fgap)) / 2, fy10 = 6.62;
+  feats10.forEach((f, i) => {
+    const fx = fstartX + i * (fw + fgap);
+    s.addShape('roundRect', { x: fx, y: fy10, w: fw, h: 0.6, rectRadius: 0.08,
+      fill: { color: STEEL }, line: { type: 'none' } });
+    s.addImage({ path: ICO(f[0]), x: fx + 0.14, y: fy10 + 0.14, w: 0.32, h: 0.32 });
+    s.addText(f[1], { x: fx + 0.55, y: fy10 + 0.1, w: fw - 0.65, h: 0.4,
+      fontFace: BODY_FONT, fontSize: 11, bold: true, color: WHITE, valign: 'middle' });
+  });
+  footer(s, 10, true);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 11 — TABLEAU DE BORD MULTILINGUE
+// SLIDE 11 — TABLEAU DE BORD
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
   sectionTag(s, 'Interfaces Fonctionnelles');
   title(s, 'Tableau de Bord Opérationnel Central');
 
-  s.addText('4 KPIs temps réel · suivi par statut · journal activités', {
+  s.addText('Vue Français — 4 KPIs temps réel · suivi par statut · journal activités', {
     x: 0.6, y: 1.62, w: 12.1, h: 0.35, fontFace: BODY_FONT, fontSize: 12, italic: true, color: MUTED,
   });
 
-  const imgs = [
-    ['implementations_images/4.png', 'Anglais'],
-    ['implementations_images/5.png', 'Français'],
-    ['implementations_images/6.png', 'Arabe (RTL)'],
+  // Single large French dashboard: 5.png — real size 1294×832, ratio ≈ 1.556
+  placeContainImage(s, IMG('implementations_images/5.png'), 0.55, 1.95, 9.0, 4.9, 1294, 832, RULE);
+
+  // Feature list on the right
+  const feats11 = [
+    ['dashboard', '4 KPIs clés', 'Analyses en attente, traitées, taux de complétion, délai TAT.'],
+    ['chart_bar', 'Suivi par statut', 'Répartition visuelle des demandes en cours.'],
+    ['bell', 'Journal activités', 'Historique temps réel des actions utilisateurs.'],
   ];
-  const cw = 3.95, gap = 0.2, startX = 0.6, y = 2.15;
-  imgs.forEach((it, i) => {
-    const x = startX + i * (cw + gap);
-    placeContainImage(s, IMG(it[0]), x, y, cw, 4.15, 1294, 970, RULE);
-    s.addText(it[1], { x, y: y + 4.2, w: cw, h: 0.35, fontFace: BODY_FONT, fontSize: 11.5, bold: true, color: NAVY, align: 'center' });
+  let fy11 = 2.1;
+  feats11.forEach(f => {
+    s.addShape('roundRect', { x: 9.85, y: fy11, w: 0.58, h: 0.58, rectRadius: 0.1,
+      fill: { color: ROYAL }, line: { type: 'none' } });
+    s.addImage({ path: ICO(f[0]), x: 9.99, y: fy11 + 0.13, w: 0.3, h: 0.3 });
+    s.addText(f[1], { x: 10.55, y: fy11 - 0.04, w: 2.55, h: 0.35,
+      fontFace: BODY_FONT, fontSize: 12, bold: true, color: NAVY });
+    s.addText(f[2], { x: 10.55, y: fy11 + 0.3, w: 2.55, h: 0.65,
+      fontFace: BODY_FONT, fontSize: 9.5, color: BODY, lineSpacingMultiple: 1.2 });
+    fy11 += 1.55;
   });
   footer(s, 11);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 12 — AUTHENTIFICATION & SECURITE
-// ════════════════════════════════════════════════════════════════
-{
-  const s = pres.addSlide();
-  s.background = { color: NAVY };
-  sectionTag(s, 'Sécurité', true);
-  title(s, 'Module d\'Authentification', { dark: true });
-
-  placeContainImage(s, IMG('implementations_images/3.png'), 0.75, 1.95, 3.7, 4.9, 677, 963, '2B4A78', true);
-
-  const feats = [
-    ['ban', 'Défense anti force-brute', 'Verrouillage après échecs répétés.'],
-    ['fingerprint', 'Validation du compte', 'Vérification état d\'activation.'],
-    ['sitemap', 'Routage par rôle', 'Redirection automatique tableau de bord.'],
-  ];
-  let fy = 2.15;
-  feats.forEach(f => {
-    s.addShape('roundRect', { x: 5.0, y: fy, w: 0.6, h: 0.6, rectRadius: 0.1, fill: { color: STEEL }, line: { type: 'none' } });
-    s.addImage({ path: ICO(f[0]), x: 5.14, y: fy + 0.14, w: 0.32, h: 0.32 });
-    s.addText(f[1], { x: 5.8, y: fy - 0.08, w: 6.6, h: 0.4, fontFace: BODY_FONT, fontSize: 13.5, bold: true, color: WHITE });
-    s.addText(f[2], { x: 5.8, y: fy + 0.32, w: 6.6, h: 0.6, fontFace: BODY_FONT, fontSize: 11.5, color: 'CADCFC', lineSpacingMultiple: 1.2 });
-    fy += 1.15;
-  });
-  footer(s, 12, true);
-}
-
-// ════════════════════════════════════════════════════════════════
-// SLIDE 13 — GESTION DES DEMANDES
+// SLIDE 12 — GESTION DES DEMANDES
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -407,11 +422,11 @@ function title(slide, text, opts = {}) {
     s.addText(b, { x: 0.95, y: by - 0.12, w: 6.7, h: 0.85, fontFace: BODY_FONT, fontSize: 13.5, color: BODY, lineSpacingMultiple: 1.3, valign: 'top' });
     by += 1.05;
   });
-  footer(s, 13);
+  footer(s, 12);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 14 — SUIVI & DOSSIER PATIENT
+// SLIDE 13 — SUIVI & DOSSIER PATIENT
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -419,11 +434,11 @@ function title(slide, text, opts = {}) {
   title(s, 'Suivi & Consultation d\'un Dossier');
 
   placeScreenshotPair(s, 'implementations_images/8.png', 'Liste et historique des demandes', 'implementations_images/9.png', 'Fiche détaillée & export du compte-rendu', 1.95, true);
-  footer(s, 14);
+  footer(s, 13);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 15 — BUSINESS INTELLIGENCE
+// SLIDE 14 — BUSINESS INTELLIGENCE
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -450,11 +465,11 @@ function title(slide, text, opts = {}) {
     s.addText(st[1], { x: 9.55, y: y + 0.16, w: 3.0, h: 0.4, fontFace: BODY_FONT, fontSize: 13.5, bold: true, color: NAVY });
     s.addText(st[2], { x: 9.55, y: y + 0.58, w: 3.0, h: 0.6, fontFace: BODY_FONT, fontSize: 11, color: BODY, lineSpacingMultiple: 1.15 });
   });
-  footer(s, 15);
+  footer(s, 14);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 16 — ADMINISTRATION
+// SLIDE 15 — ADMINISTRATION
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -462,11 +477,11 @@ function title(slide, text, opts = {}) {
   title(s, 'Administration & Gestion des Utilisateurs');
 
   placeScreenshotPair(s, 'implementations_images/11.png', 'Panneau de gestion des comptes (rôles, statut)', 'implementations_images/12.png', 'Formulaire de création & attribution des droits', 1.95, true);
-  footer(s, 16);
+  footer(s, 15);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 17 — PORTAIL PATIENT
+// SLIDE 16 — PORTAIL PATIENT
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -491,11 +506,11 @@ function title(slide, text, opts = {}) {
     s.addText(e[2], { x: 9.2, y: ey + 0.3, w: 3.4, h: 0.55, fontFace: BODY_FONT, fontSize: 10.5, color: 'CADCFC', lineSpacingMultiple: 1.15 });
     ey += 1.05;
   });
-  footer(s, 17, true);
+  footer(s, 16, true);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 18 — HISTORIQUE MEDICAL
+// SLIDE 17 — HISTORIQUE MEDICAL
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -513,11 +528,11 @@ function title(slide, text, opts = {}) {
   s.addText('Vue longitudinale facilitant dialogue patient-médecin.', {
     x: 9.2, y: 4.4, w: 3.4, h: 0.8, fontFace: BODY_FONT, fontSize: 12.5, italic: true, color: STEEL, lineSpacingMultiple: 1.3,
   });
-  footer(s, 18);
+  footer(s, 17);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 19 — CONCLUSION / BILAN
+// SLIDE 18 — CONCLUSION / BILAN
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -543,11 +558,11 @@ function title(slide, text, opts = {}) {
     s.addText(p[1], { x: x + 0.22, y: y + 1.0, w: cw - 0.44, h: 0.75, fontFace: BODY_FONT, fontSize: 13.5, bold: true, color: WHITE, lineSpacingMultiple: 1.15 });
     s.addText(p[2], { x: x + 0.22, y: y + 1.85, w: cw - 0.44, h: 1.35, fontFace: BODY_FONT, fontSize: 11, color: 'CADCFC', lineSpacingMultiple: 1.25 });
   });
-  footer(s, 19, true);
+  footer(s, 18, true);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 20 — PERSPECTIVES
+// SLIDE 19 — PERSPECTIVES
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -572,11 +587,11 @@ function title(slide, text, opts = {}) {
   s.addText('SmartLab pose les fondements d\'un écosystème numérique de santé performant et évolutif, capable d\'accompagner la transformation digitale des laboratoires d\'analyses médicales.', {
     x: 0.6, y: 5.85, w: 12.1, h: 0.75, fontFace: BODY_FONT, fontSize: 12.5, italic: true, color: STEEL, align: 'center', lineSpacingMultiple: 1.25,
   });
-  footer(s, 20);
+  footer(s, 19);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 21 — MERCI / QUESTIONS
+// SLIDE 20 — MERCI / QUESTIONS
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
