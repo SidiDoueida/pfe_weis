@@ -158,11 +158,11 @@ function title(slide, text, opts = {}) {
   title(s, 'Cinq Axes Opérationnels de SmartLab');
 
   const objs = [
-    ['dashboard', 'Pilotage stratégique', 'Tableau de bord analytique temps réel (KPIs, occupation, résultats en attente).'],
-    ['lock', 'Sécurité & habilitations', 'Authentification et RBAC selon le principe du moindre privilège (5 rôles).'],
-    ['sitemap', 'Architecture multi-site', 'Gestion simultanée de plusieurs sites de laboratoire, données spécifiques par site.'],
-    ['team', 'Allocation des ressources', 'Cartographie des compétences et affectation optimisée des demandes.'],
-    ['bell', 'Numérisation & alertes', 'Cycle de vie complet de l\'analyse + notifications proactives patient/médecin.'],
+    ['dashboard', 'Pilotage stratégique', 'Tableau de bord temps réel'],
+    ['lock', 'Sécurité & habilitations', 'Authentification & RBAC (5 rôles)'],
+    ['sitemap', 'Architecture multi-site', 'Gestion multi-sites'],
+    ['team', 'Allocation des ressources', 'Cartographie des compétences'],
+    ['bell', 'Numérisation & alertes', 'Cycle complet + notifications'],
   ];
   const startY = 2.0, rowH = 0.98;
   objs.forEach((o, i) => {
@@ -185,11 +185,11 @@ function title(slide, text, opts = {}) {
   title(s, 'Cinq Acteurs du Système');
 
   const actors = [
-    ['admin', 'Administrateur', 'Supervise l\'infrastructure globale : sites, comptes, automatisation.'],
-    ['technician', 'Technicien', 'Réception des échantillons et saisie des résultats bruts.'],
-    ['reception', 'Réceptionniste', 'Accueil, enregistrement des dossiers, création des demandes.'],
-    ['specialist', 'Spécialiste', 'Interprète et valide les comptes-rendus médicaux.'],
-    ['patient', 'Patient', 'Consulte ses résultats validés et son historique via le portail.'],
+    ['admin', 'Administrateur', 'Supervise infrastructure'],
+    ['technician', 'Technicien', 'Échantillons & résultats'],
+    ['reception', 'Réceptionniste', 'Accueil & demandes'],
+    ['specialist', 'Spécialiste', 'Interprétation & validation'],
+    ['patient', 'Patient', 'Consultation portail'],
   ];
   const cw = 2.28, gap = 0.19, startX = 0.6, y = 2.15, ch = 4.2;
   actors.forEach((a, i) => {
@@ -264,15 +264,13 @@ function title(slide, text, opts = {}) {
   title(s, 'Pile Technologique');
 
   const items = [
-    ['TechStack/next-js-logo.png', 'Next.js', 'Rendu hybride SSR/ISR, API Routes & Server Actions'],
-    ['TechStack/react-logo.png', 'React', 'Composants réutilisables, UI réactive temps réel'],
-    ['TechStack/ts-logo.png', 'TypeScript', 'Typage statique strict, prévention d\'erreurs critiques'],
-    ['TechStack/prisma-logo.png', 'Prisma ORM', 'Client typé, protection contre les injections SQL'],
-    ['TechStack/pgres-logo.jpg', 'PostgreSQL', 'SGBDR conforme ACID pour l\'intégrité des dossiers'],
-    ['TechStack/docker-logo.png', 'Docker', 'Conteneurisation, portabilité dev → production'],
-    ['TechStack/jspdf-logo.png', 'jsPDF', 'Génération programmatique des comptes-rendus PDF'],
+    ['TechStack/next-js-logo.png', 'Next.js', 'Rendu hybride SSR/ISR'],
+    ['TechStack/react-logo.png', 'React', 'UI réactive temps réel'],
+    ['TechStack/ts-logo.png', 'TypeScript', 'Typage statique strict'],
+    ['TechStack/prisma-logo.png', 'Prisma ORM', 'Client typé sécurisé'],
+    ['TechStack/pgres-logo.jpg', 'PostgreSQL', 'SGBDR conforme ACID'],
   ];
-  const cw = 1.66, gap = 0.155, startX = 0.6, y = 2.15, ch = 4.35;
+  const cw = 2.35, gap = 0.2, startX = 0.6, y = 2.15, ch = 4.35;
   items.forEach((it, i) => {
     const x = startX + i * (cw + gap);
     s.addShape('roundRect', { x, y, w: cw, h: ch, rectRadius: 0.08, fill: { color: LIGHT }, line: { type: 'none' } });
@@ -316,8 +314,8 @@ function title(slide, text, opts = {}) {
   s.addText('Conteneurisé avec Docker — environnement identique dev / production', {
     x: startX + 0.3, y: y - 0.66, w: 8, h: 0.4, fontFace: BODY_FONT, fontSize: 12, italic: true, color: STEEL, valign: 'middle',
   });
-  s.addText('Application Web Progressive (PWA) — architecture applicative moderne à rendu hybride, intégrant nativement le support multilingue (Arabe / Français / Anglais) avec adaptation RTL/LTR.', {
-    x: 0.75, y: 5.35, w: 11.8, h: 0.9, fontFace: BODY_FONT, fontSize: 12.5, color: BODY, italic: true, lineSpacingMultiple: 1.25, align: 'center',
+  s.addText('PWA — rendu hybride, multilingue (Arabe/Français/Anglais), adaptation RTL/LTR.', {
+    x: 0.75, y: 5.35, w: 11.8, h: 0.5, fontFace: BODY_FONT, fontSize: 12, color: BODY, italic: true, align: 'center',
   });
   footer(s, 9);
 }
@@ -335,8 +333,8 @@ function title(slide, text, opts = {}) {
   placeScreenshotPair(s, 'implementations_images/1.png', capA, 'implementations_images/2.png', capB, 1.95);
 
   const bullets = [
-    { text: 'Trois langues natives : Arabe · Français · Anglais, commutation instantanée sans rechargement.', options: { bullet: { code: '25CF' }, color: BODY, fontSize: 11.5 } },
-    { text: 'Inversion automatique RTL/LTR : formulaires, menus et colonnes de tableaux se réorganisent dynamiquement.', options: { bullet: { code: '25CF' }, color: BODY, fontSize: 11.5, breakLine: true } },
+    { text: 'Trois langues : Arabe · Français · Anglais, commutation instantanée.', options: { bullet: { code: '25CF' }, color: BODY, fontSize: 11.5 } },
+    { text: 'Inversion RTL/LTR automatique : formulaires, menus, tableaux.', options: { bullet: { code: '25CF' }, color: BODY, fontSize: 11.5, breakLine: true } },
   ];
   s.addText(bullets, { x: 9.15, y: 2.1, w: 3.55, h: 4.4, fontFace: BODY_FONT, lineSpacingMultiple: 1.25, paraSpaceAfter: 14, valign: 'top' });
   footer(s, 10);
@@ -350,7 +348,7 @@ function title(slide, text, opts = {}) {
   sectionTag(s, 'Chapitre IV — Interfaces Fonctionnelles');
   title(s, 'Tableau de Bord Opérationnel Central');
 
-  s.addText('4 KPIs temps réel · suivi de l\'avancement par statut · journal des activités récentes (réf. REQ-YYYY-XXXXXX)', {
+  s.addText('4 KPIs temps réel · suivi par statut · journal activités', {
     x: 0.6, y: 1.62, w: 12.1, h: 0.35, fontFace: BODY_FONT, fontSize: 12, italic: true, color: MUTED,
   });
 
@@ -380,9 +378,9 @@ function title(slide, text, opts = {}) {
   placeContainImage(s, IMG('implementations_images/3.png'), 0.75, 1.95, 3.7, 4.9, 677, 963, '2B4A78', true);
 
   const feats = [
-    ['ban', 'Défense anti force-brute', 'Verrouillage temporaire après échecs répétés de connexion.'],
-    ['fingerprint', 'Validation du compte', 'Vérification de l\'état d\'activation avant l\'ouverture de session.'],
-    ['sitemap', 'Routage par rôle', 'Redirection automatique vers le tableau de bord du profil connecté.'],
+    ['ban', 'Défense anti force-brute', 'Verrouillage après échecs répétés.'],
+    ['fingerprint', 'Validation du compte', 'Vérification état d\'activation.'],
+    ['sitemap', 'Routage par rôle', 'Redirection automatique tableau de bord.'],
   ];
   let fy = 2.15;
   feats.forEach(f => {
@@ -406,9 +404,9 @@ function title(slide, text, opts = {}) {
   placeContainImage(s, IMG('implementations_images/7.png'), 8.05, 1.95, 4.65, 4.85, 1003, 944, RULE);
 
   const bullets = [
-    'Cycle de vie initial : de l\'admission administrative à la formalisation de la demande.',
-    'Validation fonctionnelle des champs obligatoires en temps réel.',
-    'Classification automatique selon la catégorie biomédicale sélectionnée.',
+    'Cycle de vie : admission à formalisation demande.',
+    'Validation champs obligatoires temps réel.',
+    'Classification automatique par catégorie.',
   ];
   let by = 2.1;
   bullets.forEach(b => {
@@ -490,8 +488,8 @@ function title(slide, text, opts = {}) {
   s.addText('Résultats — export PDF / FHIR', { x: 4.65, y: 6.03, w: 3.55, h: 0.35, fontFace: BODY_FONT, fontSize: 11, bold: true, color: 'CADCFC', align: 'center' });
 
   const exp = [
-    ['file_export', 'Export PDF', 'Compte-rendu officiel, prêt à l\'impression.'],
-    ['link', 'Export FHIR', 'Format JSON standardisé, interopérabilité santé.'],
+    ['file_export', 'Export PDF', 'Compte-rendu officiel imprimable.'],
+    ['link', 'Export FHIR', 'Format JSON standardisé santé.'],
   ];
   let ey = 2.2;
   exp.forEach(e => {
@@ -516,11 +514,11 @@ function title(slide, text, opts = {}) {
   s.addImage({ path: ICO('timeline'), x: 9.35, y: 2.2, w: 0.5, h: 0.5 });
   s.addShape('roundRect', { x: 9.2, y: 2.1, w: 0.7, h: 0.7, rectRadius: 0.12, fill: { color: ROYAL }, line: { type: 'none' } });
   s.addImage({ path: ICO('timeline'), x: 9.38, y: 2.28, w: 0.34, h: 0.34 });
-  s.addText('Chaque événement médical — demande, prélèvement, résultat, validation — est horodaté et présenté de manière séquentielle.', {
-    x: 9.2, y: 3.0, w: 3.4, h: 1.5, fontFace: BODY_FONT, fontSize: 12.5, color: BODY, lineSpacingMultiple: 1.3,
+  s.addText('Événements médicaux horodatés : demande, prélèvement, résultat, validation.', {
+    x: 9.2, y: 3.0, w: 3.4, h: 1.2, fontFace: BODY_FONT, fontSize: 12.5, color: BODY, lineSpacingMultiple: 1.3,
   });
-  s.addText('Vue longitudinale du suivi biologique, facilitant le dialogue patient-médecin.', {
-    x: 9.2, y: 4.7, w: 3.4, h: 1.2, fontFace: BODY_FONT, fontSize: 12.5, italic: true, color: STEEL, lineSpacingMultiple: 1.3,
+  s.addText('Vue longitudinale facilitant dialogue patient-médecin.', {
+    x: 9.2, y: 4.4, w: 3.4, h: 0.8, fontFace: BODY_FONT, fontSize: 12.5, italic: true, color: STEEL, lineSpacingMultiple: 1.3,
   });
   footer(s, 18);
 }
