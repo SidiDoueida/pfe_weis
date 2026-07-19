@@ -233,15 +233,16 @@ function title(slide, text, opts = {}) {
   sectionTag(s, 'Modélisation structurelle', true);
   title(s, 'Diagramme de Classes du Noyau Métier', { dark: true });
 
-  const iw = 956, ih = 1145, ratio = iw / ih;
-  const maxH = 6.5, maxW = 16.5;
-  let dh = maxH, dw = dh * ratio;
-  if (dw > maxW) { dw = maxW; dh = dw / ratio; }
-  const dx = (W - dw) / 2, dy = 1.75;
-  s.addShape('rect', { x: dx - 0.15, y: dy - 0.15, w: dw + 0.3, h: dh + 0.3, fill: { color: WHITE }, line: { type: 'none' } });
+  // Real image dimensions: 978 × 684 (landscape ratio ≈ 1.43)
+  const iw = 978, ih = 684, ratio = iw / ih;
+  const maxW = 12.5, maxH = 5.3;
+  let dw = maxW, dh = dw / ratio;
+  if (dh > maxH) { dh = maxH; dw = dh * ratio; }
+  const dx = (W - dw) / 2, dy = 1.55;
+  s.addShape('rect', { x: dx - 0.18, y: dy - 0.15, w: dw + 0.36, h: dh + 0.3, fill: { color: WHITE }, line: { type: 'none' } });
   s.addImage({ path: IMG('diagrams/diag_class.png'), x: dx, y: dy, w: dw, h: dh });
   s.addText('Noyau métier fonctionnel — entités techniques exclues pour la lisibilité', {
-    x: 0.6, y: dy + dh + 0.25, w: 12.1, h: 0.4, fontFace: BODY_FONT, fontSize: 11, italic: true, color: 'CADCFC', align: 'center',
+    x: 0.6, y: dy + dh + 0.22, w: 12.1, h: 0.4, fontFace: BODY_FONT, fontSize: 11, italic: true, color: 'CADCFC', align: 'center',
   });
   footer(s, 7, true);
 }
