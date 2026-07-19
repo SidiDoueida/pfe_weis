@@ -131,59 +131,26 @@ function title(slide, text, opts = {}) {
   sectionTag(s, 'Chapitre I — Introduction');
   title(s, 'Contexte Général');
 
-  s.addShape('rect', { x: 0, y: 1.85, w: 7.7, h: 5.2, fill: { color: LIGHT }, line: { type: 'none' } });
-
-  s.addText('La transformation numérique du secteur de la santé constitue l\'un des enjeux majeurs des systèmes d\'information contemporains.', {
-    x: 0.6, y: 2.15, w: 6.6, h: 1.1, fontFace: BODY_FONT, fontSize: 16, italic: true, color: NAVY, lineSpacingMultiple: 1.2,
-  });
-  s.addText('Les laboratoires d\'analyses biomédicales, acteurs centraux de la chaîne diagnostique, sont au cœur de cette mutation : la qualité des soins dépend directement de la fiabilité, de la traçabilité et de l\'accessibilité des données biologiques produites.', {
-    x: 0.6, y: 3.35, w: 6.6, h: 1.1, fontFace: BODY_FONT, fontSize: 12.5, color: BODY, lineSpacingMultiple: 1.25,
-  });
-  s.addText('Les systèmes traditionnels — supports physiques, processus manuels fragmentés — sont structurellement inadaptés aux exigences de rapidité, précision et sécurité de la biomédecine moderne, exposant les laboratoires à des risques opérationnels et cliniques significatifs.', {
-    x: 0.6, y: 4.65, w: 6.6, h: 1.3, fontFace: BODY_FONT, fontSize: 12.5, color: BODY, lineSpacingMultiple: 1.25,
-  });
-
-  // Right column callout
-  s.addShape('roundRect', { x: 8.15, y: 2.15, w: 4.55, h: 4.5, rectRadius: 0.1, fill: { color: NAVY }, line: { type: 'none' } });
-  s.addImage({ path: ICO('heartbeat'), x: 8.5, y: 2.5, w: 0.7, h: 0.7 });
-  s.addText('La réponse SmartLab', { x: 8.5, y: 3.35, w: 3.9, h: 0.4, fontFace: BODY_FONT, fontSize: 15, bold: true, color: WHITE });
-  s.addText('Un système d\'information intégré, centralisant et automatisant le cycle de vie complet d\'une analyse médicale : de la réception de la demande jusqu\'à la notification sécurisée du résultat validé.', {
-    x: 8.5, y: 3.85, w: 3.85, h: 1.7, fontFace: BODY_FONT, fontSize: 12, color: 'CADCFC', lineSpacingMultiple: 1.3,
-  });
-  s.addText('PWA  ·  Micro-services  ·  Données relationnelles', {
-    x: 8.5, y: 5.75, w: 3.85, h: 0.6, fontFace: BODY_FONT, fontSize: 10.5, italic: true, color: SKY,
+  const points = [
+    ['globe', 'Transformation numérique', 'Enjeu majeur des systèmes de santé contemporains'],
+    ['test_tube', 'Laboratoires biomédicaux', 'Acteurs centraux de la chaîne diagnostique'],
+    ['bug', 'Systèmes traditionnels', 'Inadaptés aux exigences modernes de rapidité et sécurité'],
+    ['dashboard', 'SmartLab', 'Système intégré pour la gestion du cycle de vie des analyses'],
+  ];
+  const startY = 2.1, rowH = 1.1;
+  points.forEach((p, i) => {
+    const y = startY + i * rowH;
+    s.addShape('roundRect', { x: 0.6, y, w: 0.6, h: 0.6, rectRadius: 0.1, fill: { color: ROYAL }, line: { type: 'none' } });
+    s.addImage({ path: ICO(p[0]), x: 0.78, y: y + 0.18, w: 0.36, h: 0.36 });
+    s.addText(p[1], { x: 1.4, y: y - 0.05, w: 3.5, h: 0.7, fontFace: BODY_FONT, fontSize: 14, bold: true, color: NAVY, valign: 'middle' });
+    s.addText(p[2], { x: 5.2, y: y - 0.05, w: 7.5, h: 0.7, fontFace: BODY_FONT, fontSize: 12, color: BODY, valign: 'middle' });
   });
   footer(s, 3);
 }
 
-// ════════════════════════════════════════════════════════════════
-// SLIDE 4 — PROBLÉMATIQUE (4 cards)
-// ════════════════════════════════════════════════════════════════
-{
-  const s = pres.addSlide();
-  sectionTag(s, 'Chapitre I — Problématique');
-  title(s, 'Quatre Dysfonctionnements Structurels');
-
-  const cards = [
-    ['db_scatter', 'Dispersion des données', 'Informations patients sur supports hétérogènes : risque de perte, redondance et altération.'],
-    ['clock_flow', 'Flux opérationnels inefficients', 'Suivi manuel du statut des analyses ; répartition des tâches non optimisée.'],
-    ['shield_alert', 'Failles de sécurité', 'Absence de contrôle d\'accès par rôles (RBAC) pour des données de santé sensibles.'],
-    ['phone_alert', 'Communication déficiente', 'Patients et médecins contraints à des démarches téléphoniques pour connaître les résultats.'],
-  ];
-  const cw = 2.95, gap = 0.28, startX = 0.6, y = 2.05, ch = 4.35;
-  cards.forEach((c, i) => {
-    const x = startX + i * (cw + gap);
-    s.addShape('roundRect', { x, y, w: cw, h: ch, rectRadius: 0.08, fill: { color: '#FFF5F5'.replace('#','') }, line: { color: 'FED7D7', width: 1 } });
-    s.addShape('oval', { x: x + (cw - 0.85) / 2, y: y + 0.35, w: 0.85, h: 0.85, fill: { color: RED }, line: { type: 'none' } });
-    s.addImage({ path: ICO(c[0]), x: x + (cw - 0.85) / 2 + 0.18, y: y + 0.53, w: 0.5, h: 0.5 });
-    s.addText(c[1], { x: x + 0.18, y: y + 1.4, w: cw - 0.36, h: 0.75, fontFace: BODY_FONT, fontSize: 13.5, bold: true, color: NAVY, align: 'center', valign: 'top' });
-    s.addText(c[2], { x: x + 0.22, y: y + 2.15, w: cw - 0.44, h: 2.05, fontFace: BODY_FONT, fontSize: 11, color: BODY, align: 'center', lineSpacingMultiple: 1.25 });
-  });
-  footer(s, 4);
-}
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 5 — OBJECTIFS (5 rows)
+// SLIDE 4 — OBJECTIFS (5 rows)
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -206,11 +173,11 @@ function title(slide, text, opts = {}) {
     s.addShape('line', { x: 5.4, y: y + 0.36, w: 0.35, h: 0, line: { color: RULE, width: 1.5 } });
     s.addText(o[2], { x: 5.95, y: y - 0.02, w: 6.75, h: 0.78, fontFace: BODY_FONT, fontSize: 12, color: BODY, valign: 'middle', lineSpacingMultiple: 1.15 });
   });
-  footer(s, 5);
+  footer(s, 4);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 6 — ACTEURS
+// SLIDE 5 — ACTEURS
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -233,11 +200,11 @@ function title(slide, text, opts = {}) {
     s.addText(a[1], { x: x + 0.12, y: y + 1.4, w: cw - 0.24, h: 0.5, fontFace: BODY_FONT, fontSize: 13, bold: true, color: NAVY, align: 'center' });
     s.addText(a[2], { x: x + 0.18, y: y + 2.0, w: cw - 0.36, h: 2.05, fontFace: BODY_FONT, fontSize: 10.5, color: BODY, align: 'center', lineSpacingMultiple: 1.2 });
   });
-  footer(s, 6);
+  footer(s, 5);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 7 — USE CASE DIAGRAM
+// SLIDE 6 — USE CASE DIAGRAM
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -254,11 +221,11 @@ function title(slide, text, opts = {}) {
   s.addText('Figure 2.1 — Cinq acteurs, périmètre fonctionnel complet du cycle d\'analyse', {
     x: 0.6, y: dy + dh + 0.25, w: 12.1, h: 0.4, fontFace: BODY_FONT, fontSize: 11, italic: true, color: MUTED, align: 'center',
   });
-  footer(s, 7);
+  footer(s, 6);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 8 — CLASS DIAGRAM
+// SLIDE 7 — CLASS DIAGRAM
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -285,11 +252,11 @@ function title(slide, text, opts = {}) {
     s.addText(n, { x: 7.05, y: ny - 0.15, w: 5.6, h: 1.1, fontFace: BODY_FONT, fontSize: 12.5, color: 'CADCFC', lineSpacingMultiple: 1.25 });
     ny += 1.55;
   });
-  footer(s, 8, true);
+  footer(s, 7, true);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 9 — STACK TECHNIQUE
+// SLIDE 8 — STACK TECHNIQUE
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -315,11 +282,11 @@ function title(slide, text, opts = {}) {
     s.addText(it[1], { x: x + 0.08, y: y + cw - 0.1, w: cw - 0.16, h: 0.4, fontFace: BODY_FONT, fontSize: 11.5, bold: true, color: NAVY, align: 'center' });
     s.addText(it[2], { x: x + 0.12, y: y + cw + 0.3, w: cw - 0.24, h: ch - cw - 0.4, fontFace: BODY_FONT, fontSize: 8.7, color: BODY, align: 'center', lineSpacingMultiple: 1.15 });
   });
-  footer(s, 9);
+  footer(s, 8);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 10 — ARCHITECTURE GLOBALE
+// SLIDE 9 — ARCHITECTURE GLOBALE
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -352,11 +319,11 @@ function title(slide, text, opts = {}) {
   s.addText('Application Web Progressive (PWA) — architecture applicative moderne à rendu hybride, intégrant nativement le support multilingue (Arabe / Français / Anglais) avec adaptation RTL/LTR.', {
     x: 0.75, y: 5.35, w: 11.8, h: 0.9, fontFace: BODY_FONT, fontSize: 12.5, color: BODY, italic: true, lineSpacingMultiple: 1.25, align: 'center',
   });
-  footer(s, 10);
+  footer(s, 9);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 11 — I18N / RTL-LTR
+// SLIDE 10 — I18N / RTL-LTR
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -372,11 +339,11 @@ function title(slide, text, opts = {}) {
     { text: 'Inversion automatique RTL/LTR : formulaires, menus et colonnes de tableaux se réorganisent dynamiquement.', options: { bullet: { code: '25CF' }, color: BODY, fontSize: 11.5, breakLine: true } },
   ];
   s.addText(bullets, { x: 9.15, y: 2.1, w: 3.55, h: 4.4, fontFace: BODY_FONT, lineSpacingMultiple: 1.25, paraSpaceAfter: 14, valign: 'top' });
-  footer(s, 11);
+  footer(s, 10);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 12 — TABLEAU DE BORD MULTILINGUE
+// SLIDE 11 — TABLEAU DE BORD MULTILINGUE
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -398,11 +365,11 @@ function title(slide, text, opts = {}) {
     placeContainImage(s, IMG(it[0]), x, y, cw, 4.15, 1294, 970, RULE);
     s.addText(it[1], { x, y: y + 4.2, w: cw, h: 0.35, fontFace: BODY_FONT, fontSize: 11.5, bold: true, color: NAVY, align: 'center' });
   });
-  footer(s, 12);
+  footer(s, 11);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 13 — AUTHENTIFICATION & SECURITE
+// SLIDE 12 — AUTHENTIFICATION & SECURITE
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -425,11 +392,11 @@ function title(slide, text, opts = {}) {
     s.addText(f[2], { x: 5.8, y: fy + 0.32, w: 6.6, h: 0.6, fontFace: BODY_FONT, fontSize: 11.5, color: 'CADCFC', lineSpacingMultiple: 1.2 });
     fy += 1.15;
   });
-  footer(s, 13, true);
+  footer(s, 12, true);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 14 — GESTION DES DEMANDES
+// SLIDE 13 — GESTION DES DEMANDES
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -449,11 +416,11 @@ function title(slide, text, opts = {}) {
     s.addText(b, { x: 0.95, y: by - 0.12, w: 6.7, h: 0.85, fontFace: BODY_FONT, fontSize: 13.5, color: BODY, lineSpacingMultiple: 1.3, valign: 'top' });
     by += 1.05;
   });
-  footer(s, 14);
+  footer(s, 13);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 15 — SUIVI & DOSSIER PATIENT
+// SLIDE 14 — SUIVI & DOSSIER PATIENT
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -461,11 +428,11 @@ function title(slide, text, opts = {}) {
   title(s, 'Suivi & Consultation d\'un Dossier');
 
   placeScreenshotPair(s, 'implementations_images/8.png', 'Liste et historique des demandes', 'implementations_images/9.png', 'Fiche détaillée & export du compte-rendu', 1.95, true);
-  footer(s, 15);
+  footer(s, 14);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 16 — BUSINESS INTELLIGENCE
+// SLIDE 15 — BUSINESS INTELLIGENCE
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -492,11 +459,11 @@ function title(slide, text, opts = {}) {
     s.addText(st[1], { x: 9.55, y: y + 0.16, w: 3.0, h: 0.4, fontFace: BODY_FONT, fontSize: 13.5, bold: true, color: NAVY });
     s.addText(st[2], { x: 9.55, y: y + 0.58, w: 3.0, h: 0.6, fontFace: BODY_FONT, fontSize: 11, color: BODY, lineSpacingMultiple: 1.15 });
   });
-  footer(s, 16);
+  footer(s, 15);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 17 — ADMINISTRATION
+// SLIDE 16 — ADMINISTRATION
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -504,11 +471,11 @@ function title(slide, text, opts = {}) {
   title(s, 'Administration & Gestion des Utilisateurs');
 
   placeScreenshotPair(s, 'implementations_images/11.png', 'Panneau de gestion des comptes (rôles, statut)', 'implementations_images/12.png', 'Formulaire de création & attribution des droits', 1.95, true);
-  footer(s, 17);
+  footer(s, 16);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 18 — PORTAIL PATIENT
+// SLIDE 17 — PORTAIL PATIENT
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -533,11 +500,11 @@ function title(slide, text, opts = {}) {
     s.addText(e[2], { x: 9.2, y: ey + 0.3, w: 3.4, h: 0.55, fontFace: BODY_FONT, fontSize: 10.5, color: 'CADCFC', lineSpacingMultiple: 1.15 });
     ey += 1.05;
   });
-  footer(s, 18, true);
+  footer(s, 17, true);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 19 — HISTORIQUE MEDICAL
+// SLIDE 18 — HISTORIQUE MEDICAL
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -555,11 +522,11 @@ function title(slide, text, opts = {}) {
   s.addText('Vue longitudinale du suivi biologique, facilitant le dialogue patient-médecin.', {
     x: 9.2, y: 4.7, w: 3.4, h: 1.2, fontFace: BODY_FONT, fontSize: 12.5, italic: true, color: STEEL, lineSpacingMultiple: 1.3,
   });
-  footer(s, 19);
+  footer(s, 18);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 20 — CONCLUSION / BILAN
+// SLIDE 19 — CONCLUSION / BILAN
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -585,11 +552,11 @@ function title(slide, text, opts = {}) {
     s.addText(p[1], { x: x + 0.22, y: y + 1.0, w: cw - 0.44, h: 0.75, fontFace: BODY_FONT, fontSize: 13.5, bold: true, color: WHITE, lineSpacingMultiple: 1.15 });
     s.addText(p[2], { x: x + 0.22, y: y + 1.85, w: cw - 0.44, h: 1.35, fontFace: BODY_FONT, fontSize: 11, color: 'CADCFC', lineSpacingMultiple: 1.25 });
   });
-  footer(s, 20, true);
+  footer(s, 19, true);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 21 — PERSPECTIVES
+// SLIDE 20 — PERSPECTIVES
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -614,11 +581,11 @@ function title(slide, text, opts = {}) {
   s.addText('SmartLab pose les fondements d\'un écosystème numérique de santé performant et évolutif, capable d\'accompagner la transformation digitale des laboratoires d\'analyses médicales.', {
     x: 0.6, y: 5.85, w: 12.1, h: 0.75, fontFace: BODY_FONT, fontSize: 12.5, italic: true, color: STEEL, align: 'center', lineSpacingMultiple: 1.25,
   });
-  footer(s, 21);
+  footer(s, 20);
 }
 
 // ════════════════════════════════════════════════════════════════
-// SLIDE 22 — MERCI / QUESTIONS
+// SLIDE 21 — MERCI / QUESTIONS
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
