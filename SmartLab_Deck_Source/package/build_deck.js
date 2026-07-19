@@ -128,7 +128,7 @@ function title(slide, text, opts = {}) {
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
-  sectionTag(s, 'Chapitre I — Introduction');
+  sectionTag(s, 'Introduction');
   title(s, 'Contexte Général');
 
   const points = [
@@ -154,7 +154,7 @@ function title(slide, text, opts = {}) {
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
-  sectionTag(s, 'Chapitre I — Objectifs');
+  sectionTag(s, 'Objectifs');
   title(s, 'Cinq Axes Opérationnels de SmartLab');
 
   const objs = [
@@ -181,7 +181,7 @@ function title(slide, text, opts = {}) {
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
-  sectionTag(s, 'Chapitre II — Analyse & Modélisation');
+  sectionTag(s, 'Analyse & Modélisation');
   title(s, 'Cinq Acteurs du Système');
 
   const actors = [
@@ -208,7 +208,7 @@ function title(slide, text, opts = {}) {
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
-  sectionTag(s, 'Chapitre II — Modélisation fonctionnelle');
+  sectionTag(s, 'Modélisation fonctionnelle');
   title(s, 'Diagramme de Cas d\'Utilisation');
 
   const iw = 1003, ih = 798, ratio = iw / ih;
@@ -230,27 +230,18 @@ function title(slide, text, opts = {}) {
 {
   const s = pres.addSlide();
   s.background = { color: NAVY };
-  sectionTag(s, 'Chapitre II — Modélisation structurelle', true);
+  sectionTag(s, 'Modélisation structurelle', true);
   title(s, 'Diagramme de Classes du Noyau Métier', { dark: true });
 
   const iw = 956, ih = 1145, ratio = iw / ih;
-  const maxH = 6.0, maxW = 10.5;
+  const maxH = 6.5, maxW = 16.5;
   let dh = maxH, dw = dh * ratio;
   if (dw > maxW) { dw = maxW; dh = dw / ratio; }
-  const dx = 0.7, dy = 1.65;
-  s.addShape('rect', { x: dx - 0.1, y: dy - 0.1, w: dw + 0.2, h: dh + 0.2, fill: { color: WHITE }, line: { type: 'none' } });
+  const dx = (W - dw) / 2, dy = 1.75;
+  s.addShape('rect', { x: dx - 0.15, y: dy - 0.15, w: dw + 0.3, h: dh + 0.3, fill: { color: WHITE }, line: { type: 'none' } });
   s.addImage({ path: IMG('diagrams/diag_class.png'), x: dx, y: dy, w: dw, h: dh });
-
-  const notes = [
-    'Entités techniques (AuditLog, SessionToken, Notification…) volontairement exclues pour la lisibilité.',
-    'Specialist modélisée comme entité distincte de User : attributs propres (agrément, spécialité) et séparation des préoccupations.',
-    'Cycle pivot : Patient → AnalysisRequest → MedicalAnalysis → AnalysisResult, base du schéma Prisma / PostgreSQL.',
-  ];
-  let ny = 2.1;
-  notes.forEach(n => {
-    s.addShape('oval', { x: 6.75, y: ny + 0.06, w: 0.12, h: 0.12, fill: { color: SKY }, line: { type: 'none' } });
-    s.addText(n, { x: 7.05, y: ny - 0.15, w: 5.6, h: 1.1, fontFace: BODY_FONT, fontSize: 12.5, color: 'CADCFC', lineSpacingMultiple: 1.25 });
-    ny += 1.55;
+  s.addText('Noyau métier fonctionnel — entités techniques exclues pour la lisibilité', {
+    x: 0.6, y: dy + dh + 0.25, w: 12.1, h: 0.4, fontFace: BODY_FONT, fontSize: 11, italic: true, color: 'CADCFC', align: 'center',
   });
   footer(s, 7, true);
 }
@@ -260,7 +251,7 @@ function title(slide, text, opts = {}) {
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
-  sectionTag(s, 'Chapitre III — Environnement Technologique');
+  sectionTag(s, 'Environnement Technologique');
   title(s, 'Pile Technologique');
 
   const items = [
@@ -288,7 +279,7 @@ function title(slide, text, opts = {}) {
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
-  sectionTag(s, 'Chapitre IV — Implémentation');
+  sectionTag(s, 'Implémentation');
   title(s, 'Architecture Globale de la Solution');
 
   const boxes = [
@@ -325,7 +316,7 @@ function title(slide, text, opts = {}) {
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
-  sectionTag(s, 'Chapitre IV — Internationalisation');
+  sectionTag(s, 'Internationalisation');
   title(s, 'Support Multilingue & Adaptation RTL / LTR');
 
   const capA = 'Authentification — Arabe (RTL)';
@@ -345,7 +336,7 @@ function title(slide, text, opts = {}) {
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
-  sectionTag(s, 'Chapitre IV — Interfaces Fonctionnelles');
+  sectionTag(s, 'Interfaces Fonctionnelles');
   title(s, 'Tableau de Bord Opérationnel Central');
 
   s.addText('4 KPIs temps réel · suivi par statut · journal activités', {
@@ -372,7 +363,7 @@ function title(slide, text, opts = {}) {
 {
   const s = pres.addSlide();
   s.background = { color: NAVY };
-  sectionTag(s, 'Chapitre IV — Sécurité', true);
+  sectionTag(s, 'Sécurité', true);
   title(s, 'Module d\'Authentification', { dark: true });
 
   placeContainImage(s, IMG('implementations_images/3.png'), 0.75, 1.95, 3.7, 4.9, 677, 963, '2B4A78', true);
@@ -398,7 +389,7 @@ function title(slide, text, opts = {}) {
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
-  sectionTag(s, 'Chapitre IV — Interfaces Fonctionnelles');
+  sectionTag(s, 'Interfaces Fonctionnelles');
   title(s, 'Création des Demandes d\'Analyses');
 
   placeContainImage(s, IMG('implementations_images/7.png'), 8.05, 1.95, 4.65, 4.85, 1003, 944, RULE);
@@ -422,7 +413,7 @@ function title(slide, text, opts = {}) {
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
-  sectionTag(s, 'Chapitre IV — Interfaces Fonctionnelles');
+  sectionTag(s, 'Interfaces Fonctionnelles');
   title(s, 'Suivi & Consultation d\'un Dossier');
 
   placeScreenshotPair(s, 'implementations_images/8.png', 'Liste et historique des demandes', 'implementations_images/9.png', 'Fiche détaillée & export du compte-rendu', 1.95, true);
@@ -434,7 +425,7 @@ function title(slide, text, opts = {}) {
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
-  sectionTag(s, 'Chapitre IV — Interfaces Fonctionnelles');
+  sectionTag(s, 'Interfaces Fonctionnelles');
   title(s, 'Business Intelligence & Performance');
 
   placeContainImage(s, IMG('implementations_images/10.png'), 0.6, 2.55, 7.55, 3.9, 1294, 601, RULE);
@@ -465,7 +456,7 @@ function title(slide, text, opts = {}) {
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
-  sectionTag(s, 'Chapitre IV — Interfaces Fonctionnelles');
+  sectionTag(s, 'Interfaces Fonctionnelles');
   title(s, 'Administration & Gestion des Utilisateurs');
 
   placeScreenshotPair(s, 'implementations_images/11.png', 'Panneau de gestion des comptes (rôles, statut)', 'implementations_images/12.png', 'Formulaire de création & attribution des droits', 1.95, true);
@@ -478,7 +469,7 @@ function title(slide, text, opts = {}) {
 {
   const s = pres.addSlide();
   s.background = { color: NAVY };
-  sectionTag(s, 'Chapitre IV — Portail Patient', true);
+  sectionTag(s, 'Portail Patient', true);
   title(s, '« Mon Portail Santé »', { dark: true });
 
   placeContainImage(s, IMG('implementations_images/13.png'), 0.75, 1.95, 3.55, 4.9, 1147, 998, '2B4A78', true);
@@ -506,7 +497,7 @@ function title(slide, text, opts = {}) {
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
-  sectionTag(s, 'Chapitre IV — Portail Patient');
+  sectionTag(s, 'Portail Patient');
   title(s, 'Historique Médical Chronologique');
 
   placeContainImage(s, IMG('implementations_images/15.png'), 0.6, 1.95, 8.3, 5.05, 1158, 781, RULE);
@@ -529,7 +520,7 @@ function title(slide, text, opts = {}) {
 {
   const s = pres.addSlide();
   s.background = { color: NAVY };
-  sectionTag(s, 'Conclusion Générale', true);
+  sectionTag(s, 'Conclusion', true);
   title(s, 'Bilan du Travail Réalisé', { dark: true });
 
   s.addText('L\'objectif principal — concevoir et développer une application web complète, modulaire et sécurisée pour la gestion des laboratoires médicaux — a été pleinement atteint.', {
@@ -558,7 +549,7 @@ function title(slide, text, opts = {}) {
 // ════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
-  sectionTag(s, 'Conclusion — Perspectives');
+  sectionTag(s, 'Perspectives');
   title(s, 'Perspectives d\'Évolution');
 
   const persp = [
